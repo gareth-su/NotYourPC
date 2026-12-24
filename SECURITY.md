@@ -13,7 +13,9 @@
 
 首次安装使用 `%LOCALAPPDATA%\NotYourPC`。仅存在旧版 `%LOCALAPPDATA%\dontouchmypc` 时，应用在旧目录继续读写。两者同时存在时使用新目录。
 
-- 应用不提供网络服务，不上传数据，没有遥测。设置、场景、留言、图片路径、备份、可选历史与诊断保存在上述本机目录。图片从本地读取。请勿公开原始文件。
+- 设置、场景、留言、图片路径、备份、可选历史与诊断只保存在上述本机目录。图片从本地读取。请勿公开原始文件。应用无遥测。
+- 手动检查、启用自动检查或下载更新时，应用会通过 HTTPS 访问 GitHub 的 `gareth-su/NotYourPC` 发布页接口和附件服务。GitHub 可以看到 IP 地址、应用名称和请求的资源。应用不发送设置、活动记录或设备标识。检查时间、跳过的版本和提醒信息保存在同目录的 `updates.txt`。自动检查默认关闭。
+- 更新清单签名绑定版本、说明、大小和 EXE 的 SHA-256。应用内置公钥。首次下载仍需自行确认来源，程序没有 Windows 代码签名。请勿在其他人可以修改的目录中运行或更新程序。
 - 启用活动统计后，报告会包含输入活动的时间和次数。应用检查快捷键与返回手势，不记录具体按键内容。离席历史与诊断默认关闭，已有记录可在应用中清理。PIN 与恢复码保存为加盐校验值。
 - 媒体选项可能控制系统播放器或静音当前输出设备。为判断是否跳过自动离席或暂停抖音，应用可检查播放器进程、窗口焦点和音频输出强弱，不录音。用快捷键进入桌面遮罩时，暂停或续播可能向抖音发送空格。请避开输入框。无声片段和手动切换视频会影响判断。
 - 登录启动使用当前用户的 Run 项。托盘命令限本机会话，没有解锁或执行任意命令的接口。
@@ -35,7 +37,11 @@ Use the isolated desktop for background jobs. Switching desktops can interrupt f
 
 Fresh installs use `%LOCALAPPDATA%\NotYourPC`. If only the former `%LOCALAPPDATA%\dontouchmypc` folder exists, the app keeps using it. If both exist, it uses the new folder.
 
-Settings, presets, notes, image paths, backups and optional records stay in the active local folder. There is no telemetry or upload. Activity counting records times and counts without logging typed content. History and diagnostics are off by default. PINs and recovery codes are stored as salted verifiers.
+Settings, presets, notes, image paths, backups and optional records stay in the active local folder. There is no telemetry. Activity counting records times and counts without logging typed content. History and diagnostics are off by default. PINs and recovery codes are stored as salted verifiers.
+
+Manual checks, opt-in automatic checks and downloads use the GitHub API and release asset hosts for `gareth-su/NotYourPC` over HTTPS. GitHub sees your IP address, app name and requested resources. No settings, usage records or device identifiers are sent. The app stores the last check time, skipped version and reminder data in `updates.txt`. Automatic checks are off by default.
+
+The embedded public key verifies a signed manifest covering the version, notes, length and SHA-256 of the EXE. The EXE has no Windows code signature. Verify the initial download source and keep the app in a folder that other users cannot modify.
 
 Media options can mute the current output or control a player. Automatic entry checks and Douyin controls can inspect player processes, window focus and audio levels without recording sound. Using the overlay shortcut may send Space to Douyin to pause or resume. Avoid text fields. Silence and manual playback changes can affect detection.
 

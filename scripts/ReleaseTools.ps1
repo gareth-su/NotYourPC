@@ -53,9 +53,10 @@ $($Release.Notes)
 - NotYourPC.exe — 单文件版。Standalone app.
 - $($Release.Source) — 对应版本源码。Source for this version.
 - SHA256SUMS.txt — 以上三个文件的 SHA-256 校验值。Checksums for these three files.
+- NotYourPC.update — 供应用内更新验证使用，无需手动打开。Signed manifest for the in-app updater.
 
-需要 .NET Framework 4.8。程序未签名。请先核对来源与校验值。
-Requires .NET Framework 4.8. These binaries are unsigned. Check the source and hashes before running.
+需要 .NET Framework 4.8。程序未使用 Windows 代码签名。请先核对来源与校验值。
+Requires .NET Framework 4.8. No Windows code signature. Check the source and hashes before running.
 "@
     # Git checkouts and extracted archives can use different line endings.
     return $body.Replace("`r`n","`n")

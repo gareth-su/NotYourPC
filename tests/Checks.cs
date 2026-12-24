@@ -17,7 +17,13 @@ class Checks {
         Console.WriteLine("OK  "+label);n++;
     }
     [STAThread] public static int Main(string[] args){
-        try{if(args.Length>0)return DesktopLab.Run(args);Run();return 0;}catch(Exception ex){Console.WriteLine(ex);return 1;}
+        try{
+            if(args.Length==3 && args[0]=="--verify-update"){
+                UpdateOffer.Verify(File.ReadAllBytes(args[1]),ReleaseInfo.Version,UpdateKey.Modulus,"0.0.0").Check(File.ReadAllBytes(args[2]));
+                Console.WriteLine("PASS signed update and binary "+ReleaseInfo.Version);return 0;
+            }
+            if(args.Length>0)return DesktopLab.Run(args);Run();return 0;
+        }catch(Exception ex){Console.WriteLine(ex);return 1;}
     }
     static void Render(PanelView v,string name){
         var root=v.Root;root.Measure(new Size(PanelView.W,PanelView.H));root.Arrange(new Rect(0,0,PanelView.W,PanelView.H));root.UpdateLayout();
@@ -158,6 +164,14 @@ class Checks {
                 var terms=p.C<TextBox>("LicenseText");
                 Check(p.Index==6 && p.Section==3 && p.Subsection==1 && terms.IsReadOnly &&
                     terms.Text.Replace("\r","")==File.ReadAllText("LICENSE").Replace("\r","") && !p.Dirty,"embedded MIT terms match LICENSE "+english);
+                find.Text=english?"check for updates":"检查更新";
+                ((Button)results.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Check(p.Index==6 && p.Section==3 && p.Subsection==2 && !p.Dirty && !p.Read().AutoUpdate,"find updates without opt-in "+english);
+                p.RenderUpdates(UpdateStep.Ready,null,100,true);
+                Switch(p,"AutoUpdate",true);
+                Check(!p.C<Button>("UpdateInstall").IsEnabled && p.Dirty && p.Read().AutoUpdate,"pending settings prevent restart "+english);
+                Switch(p,"AutoUpdate",false);
+                Check(p.C<Button>("UpdateInstall").IsEnabled && !p.Dirty,"unchanged settings restore update controls "+english);
                 find.Text="never_list_this_note";
                 Check(results.Children.Count==1 && results.Children[0] is TextBlock && !p.Dirty,"search omits personal settings "+english);
                 find.Text="F10";
@@ -309,7 +323,7 @@ class Checks {
                         (i==0 && v.C<Button>("Go").ActualHeight<40) || v.C<Button>("Save").ActualWidth<30 || v.C<StackPanel>("Tabs").DesiredSize.Width>body.Width)
                         throw new Exception("unreachable panel "+i+"/"+j+" size "+body.ActualHeight+" viewport "+scroll.ViewportWidth);
                 }
-                Check(count==20,"20 views, button and dropdown widths with unsaved header, language "+(english?"EN":"ZH")+" theme "+theme);
+                Check(count==21,"21 views, button and dropdown widths with unsaved header, language "+(english?"EN":"ZH")+" theme "+theme);
             }
         }
         using(var ai=new PanelView(new Options{Overlay=true,ClickThrough=true,Capture=true,Mode=1,Theme=2},false)){
@@ -743,6 +757,7 @@ class Checks {
         Check(p.Released && !p.Confirmed,"unresponsive player cannot claim resume");
     }
     static void Run(){
+        UpdateChecks.Run(Check);
         var sessionName=Wire.NewSessionName();
         Check(sessionName.StartsWith("NotYourPC_") && Wire.ValidSessionName(sessionName),"renamed session accepted");
         Check(!Wire.ValidSessionName(sessionName+"0") && !Wire.ValidSessionName("NotYourPC_"+new string('x',32)) &&

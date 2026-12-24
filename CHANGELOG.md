@@ -1,4 +1,10 @@
-﻿# 0.5.0-beta.1
+﻿# 0.5.0-beta.2
+
+在「偏好设置 → 关于 → 软件更新」检查新版。自动检查默认关闭，安装前需确认重启。首次从旧版升级请手动替换 EXE。
+
+Check for updates in Preferences → About → Updates. Automatic checks are off by default. Installation requires a restart you confirm. Replace the EXE manually when upgrading from earlier builds.
+
+# 0.5.0-beta.1
 
 ## Windows x64 公开测试版
 

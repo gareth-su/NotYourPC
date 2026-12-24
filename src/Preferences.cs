@@ -32,7 +32,8 @@ internal static class Preferences {
         }finally{if(File.Exists(swap))File.Delete(swap);}
     }
     internal static bool NeedsConfirmation(Options o,Options prior){
-        return o.Pin!=prior.Pin||o.Recovery!=prior.Recovery||o.Capture!=prior.Capture||o.ClickThrough!=prior.ClickThrough||
+        return o.AutoUpdate!=prior.AutoUpdate||o.PreviewUpdates!=prior.PreviewUpdates||
+            o.Pin!=prior.Pin||o.Recovery!=prior.Recovery||o.Capture!=prior.Capture||o.ClickThrough!=prior.ClickThrough||
             o.Overlay!=prior.Overlay||o.UseOverlayImage!=prior.UseOverlayImage||o.OverlayImage!=prior.OverlayImage||
             o.PhotoSlides!=prior.PhotoSlides||o.CyclePhotos!=prior.CyclePhotos||
             o.Rules!=prior.Rules||o.Opacity!=prior.Opacity||o.OpenScreens!=prior.OpenScreens||
@@ -50,13 +51,15 @@ internal static class Preferences {
     }
     public static Options PublicCopy(Options o){
         var x=o.Copy();x.PresetName=x.Pin=x.Recovery=x.Note=x.Slides=x.Background=x.OverlayImage=x.PhotoSlides=x.Rules=x.OpenScreens="";
+        x.AutoUpdate=x.PreviewUpdates=false;
         x.UseOverlayImage=x.CyclePhotos=false;
         x.ClockScreens="primary";x.Diagnostics=x.History=x.ClickThrough=x.Capture=false;x.Opacity=100;
         return x;
     }
     public static Options Import(string path,Options keep){
         if(!File.Exists(path))throw new FileNotFoundException();
-        var x=PublicCopy(Options.Load(path));x.Pin=keep.Pin;x.Recovery=keep.Recovery;
+        var x=PublicCopy(Options.Load(path));x.AutoUpdate=keep.AutoUpdate;x.PreviewUpdates=keep.PreviewUpdates;
+        x.Pin=keep.Pin;x.Recovery=keep.Recovery;
         x.Validate();return x;
     }
     public static string Sanitized(Options o){

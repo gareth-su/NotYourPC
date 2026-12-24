@@ -15,7 +15,7 @@ internal static class Scenes {
     static string FileName(int i){return Path.Combine(Records.Dir,"preset-"+ids[i]+".xml");}
     public static bool Exists(int i){return File.Exists(FileName(i));}
     public static void Save(int i,Options o,string name){
-        var clean=o.Copy();clean.Pin=clean.Recovery="";
+        var clean=o.Copy();clean.Pin=clean.Recovery="";clean.AutoUpdate=clean.PreviewUpdates=false;
         clean.PresetName=name.Trim();
         if(clean.PresetName=="")throw new InvalidDataException(o.T("请填写预设名称。","Enter a preset name."));
         Preferences.StorePair(clean,FileName(i));
@@ -40,6 +40,7 @@ internal static class Scenes {
         if(i==-1)return source.Copy();
         var x=Stored(i,source);
         x.PresetName="";
+        x.AutoUpdate=source.AutoUpdate;x.PreviewUpdates=source.PreviewUpdates;
         x.Pin=source.Pin;x.Recovery=source.Recovery;
         x.Theme=source.Theme;x.English=source.English;x.History=source.History;x.Diagnostics=source.Diagnostics;
         x.Count=source.Count;x.Retention=source.Retention;

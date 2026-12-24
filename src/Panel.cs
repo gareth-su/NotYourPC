@@ -55,6 +55,7 @@ internal sealed partial class PanelView:IDisposable {
         get{return dirty;}
         set{
             dirty=value;
+            if(updateStatus!=null)RefreshUpdateDraft();
             C<Button>("Save").Visibility=value || ReviewRequired?Visibility.Visible:Visibility.Collapsed;
             C<StackPanel>("DraftBar").Visibility=value?Visibility.Visible:Visibility.Collapsed;
             C<Button>("Go").Content=value?T("保存并保护","Save & protect"):T("立即保护","Protect now");

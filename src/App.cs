@@ -146,6 +146,7 @@ internal sealed partial class Tray:IDisposable {
         next.ReviewRequired=needsReview || repairSettings;
         next.Show(index,section,view!=null && view.Index==index?view.Subsection:-1);
         if(view!=null)view.Dispose();view=next;
+        view.UpdateAction=HandleUpdate;RenderUpdates();
         win.Content=new Viewbox{Child=view.Root};
         win.Background=(Brush)view.Root.Resources["Paper"];
         if(offset>0)view.C<ScrollViewer>("Scroll").ScrollToVerticalOffset(offset);
@@ -217,6 +218,7 @@ internal sealed partial class Tray:IDisposable {
         while(menu.Items.Count>0){var item=menu.Items[0];menu.Items.RemoveAt(0);item.Dispose();}
         Item(T("立即保护","Protect now"),()=>Post(()=>Begin(current,false))).Enabled=!busy;
         Item(T("设置","Settings"),Open);
+        if(NotifyUpdate)Item(T("有可用更新","Update available"),delegate{Open();view.Show(6,3,2);}).Enabled=!busy;
         menu.Items.Add(new F.ToolStripSeparator());
         if(alert!="")Item(T("查看保护异常","Review failure"),ReviewError).Enabled=!busy;
         if(EntryMissing)Item(T("快捷键不可用 · 重试","Shortcut unavailable · Retry"),RetryEntry).Enabled=!busy;
@@ -239,6 +241,7 @@ internal sealed partial class Tray:IDisposable {
         ServeCommand();
         if(busy)return;
         ExtrasTick();
+        CheckUpdateSchedule();
         if(auto.HotkeysUntil!=DateTime.MinValue && !auto.HotkeysPaused){
             auto.HotkeysUntil=DateTime.MinValue;
             try{Bind(current);}catch(Exception ex){view.Text("Notice",ex.Message);Open();}
@@ -284,6 +287,7 @@ internal sealed partial class Tray:IDisposable {
                 Bind(current);throw;
             }
             if(!o.Count)last="";
+            if(current.AutoUpdate!=o.AutoUpdate || current.PreviewUpdates!=o.PreviewUpdates)ResetUpdates();
             current=o;auto.Restart();AfterSave();Refresh(current,view.Index);
             return true;
         }catch(Exception ex){MessageBox.Show(win,ex.Message,"NotYourPC");return false;}
@@ -349,7 +353,7 @@ internal sealed partial class Tray:IDisposable {
         }
     }
     public void Dispose(){
-        disposed=true;clock.Stop();channel.Dispose();poll.Stop();if(id!=0)Native.UnregisterHotKey(hwnd,id);
+        disposed=true;ResetUpdates();clock.Stop();channel.Dispose();poll.Stop();if(id!=0)Native.UnregisterHotKey(hwnd,id);
         icon.Visible=false;menu.Dispose();icon.Dispose();view.Dispose();StopExtras();
     }
 
@@ -371,7 +375,9 @@ internal static class Program {
     [STAThread] static int Main(string[] args) {
         try{
             if(args.Length==3 && args[0]=="--cover")return Cover.Start(args[1],int.Parse(args[2]));
-            if(args.Length>0 && args[0]!="--tray")return Remote.Send(args);
+            if(args.Length>0 && args[0]=="--apply-update")return UpdateInstall.Apply(args);
+            bool restart=UpdateInstall.RestartArgs(args);
+            if(!restart && args.Length>0 && args[0]!="--tray")return Remote.Send(args);
             bool fresh;
             EventWaitHandle legacy;
             if(EventWaitHandle.TryOpenExisting(@"Local\AwayLock_Show_v1",out legacy)){
@@ -382,10 +388,13 @@ internal static class Program {
             using(var show=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\dontouchmypc_Show_v1",out fresh)){
                 if(!fresh){show.Set();return 0;}
                 var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
-                using(var tray=new Tray(args.Length>0 && args[0]=="--tray",show))app.Run();
+                using(var tray=new Tray(args.Length>0 && args[0]=="--tray",show)){
+                    if(restart)app.Dispatcher.BeginInvoke(new Action(delegate{tray.FinishUpdate(args);}));
+                    app.Run();
+                }
             }
             return 0;
-        }catch(Exception e){if(args.Length==0 || args[0]!="--cover")MessageBox.Show(e.Message,"NotYourPC");return 1;}
+        }catch(Exception e){if(!UpdateInstall.RestartArgs(args) && (args.Length==0 || args[0]!="--cover"))MessageBox.Show(e.Message,"NotYourPC");return 1;}
     }
 }
 }

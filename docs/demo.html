@@ -31,7 +31,7 @@ a{display:block;margin-top:16px;border-radius:11px;border:1px solid var(--line);
 @media(max-width:650px){main{padding:0 12px}nav{gap:4px}button{padding:6px 10px}}
 </style>
 <main>
-<header><h1>NotYourPC · 0.5.0-beta.1</h1><nav id="themes" aria-label="预览主题"></nav></header>
+<header><h1>NotYourPC · 0.5.0-beta.2</h1><nav id="themes" aria-label="预览主题"></nav></header>
 <nav id="pages" aria-label="页面"></nav>
 <nav id="parts" aria-label="页内选项"></nav>
 <nav id="steps" aria-label="子页"></nav>
@@ -50,7 +50,7 @@ const data=[
 ];
 const pages=document.querySelector('#pages'),parts=document.querySelector('#parts');
 const steps=document.querySelector('#steps'),directions=[[],['智能渐隐','纯色','常显时钟','文字色盘','自定义图片','时钟背景','分屏'],['进入','返回']];
-directions[3]=['隐私与安全','MIT 许可证'];
+directions[3]=['隐私与安全','MIT 许可证','软件更新'];
 const panel=document.querySelector('#panel'),zoom=document.querySelector('#zoom');
 function nav(row,labels,action){
  row.replaceChildren();

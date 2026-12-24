@@ -201,6 +201,14 @@ internal static class DesktopLab {
                         terms.SelectAll();
                         Assert(terms.IsVisible && terms.IsReadOnly && terms.SelectedText==terms.Text &&
                             terms.Text.TrimEnd().EndsWith("SOFTWARE.") && !p.Dirty,"MIT text fully selectable without a draft");
+                        p.Show(6,3,2);win.UpdateLayout();
+                        var update=p.C<System.Windows.Controls.Button>("UpdateCheck");
+                        Assert(update.IsVisible && update.IsEnabled && !p.Dirty && !p.Read().AutoUpdate,"updates default to manual");
+                        var channel=p.C<System.Windows.Controls.ComboBox>("UpdateChannel");
+                        channel.SelectedIndex=1;
+                        Assert(p.Dirty && !update.IsEnabled && p.Read().PreviewUpdates,"channel draft blocks checking");
+                        channel.SelectedIndex=0;
+                        Assert(!p.Dirty && update.IsEnabled,"restored channel re-enables checks");
                         p.FocusSearch();
                         var input=p.C<System.Windows.Controls.TextBox>("Find");input.Text="F10";win.UpdateLayout();
                         var results=p.C<System.Windows.Controls.StackPanel>("Results");
@@ -483,6 +491,20 @@ internal sealed partial class Tray {
             if(Directory.Exists(Records.Dir) || fresh.alert!="" || fresh.last!="" ||
                 fresh.view.C<System.Windows.Controls.Button>("ReviewError").Visibility!=System.Windows.Visibility.Collapsed)
                 throw new Exception("clear on first trial did not reset host");
+            fresh.view.Show(6,3,2);
+            fresh.busy=true;Checks.Click(fresh.view,"UpdateCheck");fresh.busy=false;
+            if(fresh.transfer!=null)throw new Exception("started check while protected");
+            fresh.win.Hide();
+            Checks.Click(fresh.view,"UpdateCheck");
+            if(fresh.transfer!=null)throw new Exception("started manual check while hidden");
+            fresh.Open();fresh.win.UpdateLayout();DesktopLab.Pump(130);
+            fresh.Transfer(false,false);Checks.Click(fresh.view,"UpdateCancel");DesktopLab.Pump(120);
+            if(fresh.transfer!=null||fresh.step!=UpdateStep.Idle)throw new Exception("cancelled check returned a stale result");
+            fresh.Transfer(false,false);
+            for(int i=0;i<50 && fresh.transfer!=null;i++)DesktopLab.Pump(50);
+            if(fresh.step!=UpdateStep.Current || UpdateSchedule.Load().Last==0)throw new Exception("empty feed or check timer");
+            File.Delete(Path.Combine(Records.Dir,"updates.txt"));
+            if(Directory.GetFileSystemEntries(Records.Dir).Length==0)Directory.Delete(Records.Dir);
             fresh.view.Show(1);
             fresh.view.Startup=!StartupSetting.Enabled;
             Checks.Click(fresh.view,"Engine");

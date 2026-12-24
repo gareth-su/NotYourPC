@@ -93,6 +93,18 @@ Fresh installs store settings, presets and optional history under `%LOCALAPPDATA
 
 To remove the app, turn off launch at sign-in, save and quit from the tray. Delete the executable. Delete the data folder only if you also want to remove your settings and records.
 
+## Updates
+
+Open **Preferences → About → Updates** or search for **Check for updates** with Ctrl + K. Stable releases are the default. Select **Include beta & RC** and save to receive preview releases. For builds older than 0.5.0-beta.2, quit from the tray and replace the EXE manually once.
+
+1. Read the release notes and choose **Download update**, **Remind me tomorrow** or **Skip this version**. Check manually to reconsider a skipped version. Reminders appear when the app runs on or after the next day.
+2. Save or discard drafts and end protection before choosing **Restart and install**. Only NotYourPC restarts. Quitting before installation discards the download.
+3. After verifying the update signature and file contents, the app replaces only `NotYourPC.exe`. Settings, presets and startup paths stay in place. Download the portable ZIP to refresh bundled documentation.
+
+Automatic checks default to off. When enabled, the app checks at most once every 24 hours while running and defers checks during protection. Notifications appear in Preferences and the tray menu. Protection works offline.
+
+Keep the original filename in a trusted, writable local folder. Retry if verification fails. If the new app exits during startup, the helper tries to restore the previous build. If startup hangs, it leaves a `.NotYourPC-*.exe.bak` backup beside the EXE. Once the app has exited, you can also download a trusted copy, check its hash and replace the executable manually.
+
 ## About and licensing
 
 Open **Preferences → About** for the version, copyright and [privacy details](../SECURITY.md#before-you-leave). Select **MIT License** to read or copy the [full terms](../LICENSE) offline. The standalone EXE includes the same notice. Keep the copyright and permission notice when redistributing the software.

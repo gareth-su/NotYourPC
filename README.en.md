@@ -5,7 +5,7 @@
 
 <p align="center">
   <strong>Hide your desktop. Keep background tasks running.</strong><br>
-  v0.5.0-beta.1 · Windows 10 / 11 x64 · Portable · Offline · MIT
+  v0.5.0-beta.2 · Windows 10 / 11 x64 · Portable · Offline by default · MIT
 </p>
 
 <p align="center">
@@ -21,7 +21,7 @@ Use a shortcut of your choice to cover your screen during a build, a download or
 
 ## Quick start
 
-Requires **.NET Framework 4.8**. This preview is unsigned. If you have the source, [build a portable ZIP](docs/BUILD.md#build-on-windows).
+Requires **.NET Framework 4.8**. This preview has no Windows code signature. If you have the source, [build a portable ZIP](docs/BUILD.md#build-on-windows).
 
 1. **Run the app.** Quit any earlier version from the tray. Extract the ZIP to a permanent folder and run `NotYourPC.exe`. To switch to English, open **偏好设置 → 软件外观**, choose **English** and save.
 2. **Try a preview.** Go to **Protection → Cover → Full-screen preview**. Check every monitor. Use the return shortcut to finish early or wait 15 seconds.
@@ -47,6 +47,8 @@ Both methods share the same cover options. Show a clock and a note on your main 
 Set an idle timer, launch at sign-in or adjust sleep prevention from Overview. Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search. Open `docs/demo.html` in the extracted folder for the full offline gallery with Chinese navigation.
 
 ## Common questions
+
+**How do I update?** Open **Preferences → About → Updates** and click **Check for updates**. To see beta and release candidate builds, select **Include beta & RC** and save. Automatic checks are off by default. [Update guide](docs/GUIDE.en.md#updates)
 
 **Can Windows still go to sleep?** By default the app asks Windows to delay idle sleep. Closing the lid, choosing Sleep or running low on battery can still interrupt jobs. Turning off the display alone leaves the computer awake.
 

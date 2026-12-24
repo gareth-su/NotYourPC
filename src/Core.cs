@@ -15,6 +15,7 @@ using System.Globalization;
 
 namespace NotYourPC {
 public class Options {
+    public bool AutoUpdate,PreviewUpdates;
     public int Mode=0, Delay=10, StartKey=76, Modifiers=3, EndKey=121;
     // Older versions followed only the function key, never the return gesture.
     public bool? FollowReturn;

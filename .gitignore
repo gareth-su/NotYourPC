@@ -3,3 +3,9 @@ bin/
 *.suo
 .vs/
 *.tmp
+*.dpapi
+*.pfx
+*.p12
+*.key
+NotYourPC.update
+.NotYourPC-*

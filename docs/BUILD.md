@@ -34,7 +34,15 @@ $folder
 
 更新版本时，修改 `VERSION`、清单中的四段数字、中英文 README、界面演示及更新日志首节，再运行 `Verify.ps1` 更新关于页截图。详细版本采用 X.Y.Z、X.Y.Z-beta.N 或 X.Y.Z-rc.N。文件版本与清单使用 X.Y.Z.0。新文件种类需在 `Release.ps1` 中审核归档范围。
 
-推送 main、提出拉取请求和手动运行只构建。推送匹配的版本标签才会尝试创建草稿。发布前检查版本、校验清单、四个附件、已知限制、私密报告渠道和预发布标记。由维护者决定是否公开。
+推送 main、提出拉取请求和手动运行只构建。推送匹配的版本标签才会尝试创建草稿。公开前还需添加更新签名，并复核版本、校验清单、已知限制、私密报告渠道和预发布标记。
+
+## 发布应用内更新
+
+1. 使用已审阅的相同版本源码和 PowerShell 7。运行 `./tests/UpdateLab.ps1`。它用临时密钥测试本地升级、重启和回滚，不联网，不使用发行密钥。
+2. 下载并解压本次构建的 `verified-release`，保留四个附件和 RELEASE.md。核对来源、标签提交和独立 EXE 的 SHA-256 与草稿一致。在持有密钥的账户中运行 `./scripts/SignUpdate.ps1 -Folder <解压目录>`。只签经过审核的构建。不要用另一次编译的程序代替。
+3. 将上一级目录生成的 `NotYourPC.update` 作为第五个附件加到同一份草稿。保留文件名和内容。核对附件、预发布标记和仓库路径后再公开。缺少签名时客户端会跳过该版本。当前使用 `gareth-su/NotYourPC` 的最近 100 条公开发布记录。
+
+公钥在 `src/UpdateKey.cs`。维护者私钥用 Windows DPAPI 绑定当前用户，位于 `%LOCALAPPDATA%\NotYourPC-ReleaseSigning\update-key.dpapi`。严禁提交、上传私钥或把它放进构建产物。提前安排受保护的账户和密钥恢复方案。只复制加密文件到其他电脑无法保证可用。密钥遗失后，旧客户端无法信任新密钥，需手动升级。独立发行的分支应先更换仓库路径和信任密钥，只有在没有公钥文件和本地密钥的全新环境中才能运行 `-Initialize`。
 
 ## Build on Windows
 
@@ -69,3 +77,9 @@ $folder
 ~~~
 
 The EXE, portable ZIP, source ZIP and SHA256SUMS.txt are the four assets. RELEASE.md is the draft body. Keep VERSION, the manifest, both READMEs, the demo, the first changelog entry and the About screenshots in sync. Beta and RC tags include the full suffix. Only a matching tag push can create a draft. Review the assets, private reporting channel, known limitations and prerelease flag before publishing manually.
+
+## Signing an app update
+
+Run `./tests/UpdateLab.ps1` for a local upgrade and rollback with an ephemeral key. Download the exact `verified-release` artifact, verify its source commit and compare the EXE hash to the draft. From a trusted checkout of the matching tag, run `./scripts/SignUpdate.ps1 -Folder <extracted-folder>` in PowerShell 7 under the signing account. Attach the resulting `NotYourPC.update` from the parent directory as a fifth asset before publishing. A local rebuild can produce a different hash. The app considers the latest 100 public releases of `gareth-su/NotYourPC` with both required assets.
+
+Keep the DPAPI-protected signing key under `%LOCALAPPDATA%\NotYourPC-ReleaseSigning` private and outside CI. Plan secure recovery for the Windows account and key. Loss of the key requires a manual client upgrade. Forks should replace the update source and public key before distribution. Use `-Initialize` only in a fresh environment without either key.

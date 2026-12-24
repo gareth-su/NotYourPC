@@ -29,7 +29,7 @@ $bw.Write([int]$buf.Length)
 $bw.Write([int]22)
 $bw.Write($buf.ToArray())
 $bw.Dispose();$buf.Dispose();$ink.Dispose();$g.Dispose();$bitmap.Dispose()
-$refs=@('/nologo','/optimize+','/platform:x64','/codepage:65001','/win32manifest:app.manifest','/win32icon:bin\moon.ico','/resource:src\Panel.xaml,Panel.xaml','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Xaml.dll',"/r:$fx\WPF\WindowsBase.dll","/r:$fx\WPF\PresentationCore.dll","/r:$fx\WPF\PresentationFramework.dll",'/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.dll','/r:System.Security.dll')
+$refs=@('/nologo','/optimize+','/platform:x64','/codepage:65001','/win32manifest:app.manifest','/win32icon:bin\moon.ico','/resource:src\Panel.xaml,Panel.xaml','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Xaml.dll',"/r:$fx\WPF\WindowsBase.dll","/r:$fx\WPF\PresentationCore.dll","/r:$fx\WPF\PresentationFramework.dll",'/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.dll','/r:System.Security.dll','/r:System.Runtime.Serialization.dll')
 $refs += '/resource:LICENSE,LICENSE','bin\ReleaseInfo.cs'
 $refs += @(Get-ChildItem -LiteralPath src -Filter '*.cs' | Sort-Object Name | ForEach-Object { $_.FullName })
 & "$fx\csc.exe" /target:winexe /out:bin\NotYourPC.exe @refs
@@ -47,7 +47,7 @@ try{
 if($embedded -ne (Get-FileHash -LiteralPath LICENSE -Algorithm SHA256).Hash){throw 'Embedded LICENSE mismatch'}
 Write-Output 'PASS embedded LICENSE matches source'
 if($Test){
- & "$fx\csc.exe" /target:exe /define:TEST /main:Checks /out:bin\Checks.exe @refs tests\Checks.cs tests\DesktopLab.cs
+ & "$fx\csc.exe" /target:exe /define:TEST /main:Checks /out:bin\Checks.exe @refs tests\Checks.cs tests\DesktopLab.cs tests\UpdateChecks.cs
  if($LASTEXITCODE){throw "Test build failed"}
  & .\bin\Checks.exe
  if($LASTEXITCODE){throw "Checks failed"}

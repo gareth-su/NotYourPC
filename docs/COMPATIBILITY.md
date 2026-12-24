@@ -1,6 +1,10 @@
 ﻿# 兼容性与实测范围 / Compatibility
 
-## 0.5.0-beta.1 · 发布候选
+## 0.5.0-beta.2 · 发布候选
+
+本版新增应用内更新。离线回归使用临时密钥和本机测试程序，验证文件替换、启动确认及失败回滚。真实 GitHub 发布、网络环境、首次运行，以及受限或被占用目录都要单独验收。验证步骤见[构建说明](BUILD.md#发布应用内更新)。
+
+Offline update tests exercise replacement, restart and rollback with a temporary signing identity and local test binaries. Live GitHub delivery, first run, restricted folders and locked files need separate verification.
 
 本版只提供 Windows x64 构建。自动化构建、源码复建及发行包校验不代表物理遮挡或首次安装验收通过。Windows ARM64、macOS、Windows 32 位及 Linux 的状态见[路线图](ROADMAP.md)。遮罩下 Alt + Tab 的已知风险仍在。
 

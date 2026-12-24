@@ -25,6 +25,7 @@ jobs:
           if ($env:GITHUB_REF_TYPE -eq 'tag') { $options.Tag = $env:GITHUB_REF_NAME }
           $folder = .\Release.ps1 @options
           .\tests\ReleaseChecks.ps1 -Folder $folder
+          .\tests\UpdateLab.ps1
           "folder=$folder" >> $env:GITHUB_OUTPUT
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

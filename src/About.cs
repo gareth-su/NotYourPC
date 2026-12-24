@@ -52,8 +52,8 @@ internal sealed partial class PanelView {
         Help(T("允许截图后，录屏和共享屏幕可能显示原桌面。离席前请停止录屏和共享。",
             "With capture allowed, recordings and screen shares may show your desktop. Stop both before leaving."));
         Group(T("本机数据","Local data"));
-        Help(T("设置、图片路径和留言保存在本机。离席历史和诊断日志默认关闭。应用不上传数据，也不记录按键内容。",
-            "Settings, image paths and notes stay local. History and logs default to off. No uploads or keystroke logging."));
+        Help(T("设置、图片路径和留言保存在本机。离席历史和诊断日志默认关闭。检查更新时会连接 GitHub。应用不上传这些数据，也不记录按键内容。",
+            "Settings, image paths and notes stay local. History and logs default to off. Update checks contact GitHub. No settings uploads or keystroke logging."));
         Group(T("媒体控制","Media controls"));
         Help(T("应用根据前台窗口和声音强弱判断抖音是否在播放，不录音。用快捷键离席前，请把焦点移出输入框，以免暂停或续播时输入空格。",
             "Douyin detection checks the foreground window and audio levels without recording sound. Focus the video before using the overlay shortcut. Pause and resume can send Space to a text field."));
@@ -66,6 +66,7 @@ internal sealed partial class PanelView {
         AutomationProperties.SetName(text,T("MIT 许可证全文","Full MIT License"));
         fields["LicenseText"]=text;
         page.Children.Add(text);
+        UpdatePage(sections);
         sections.SelectedIndex=0;
         page=parent;
     }
