@@ -17,7 +17,7 @@ internal sealed partial class PanelView {
         using(var reader=new StreamReader(input))return reader.ReadToEnd();
     }
     void About(){
-        var version=typeof(PanelView).Assembly.GetName().Version.ToString(3);
+        var version=ReleaseInfo.Version;
         Tab(T("关于","About"),"关于 版本 版权 about version copyright dontouchmypc "+version);
         var header=new DockPanel{Margin=new Thickness(0,26,0,4)};
         header.Children.Add(new Viewbox{Width=42,Height=42,Margin=new Thickness(0,0,16,0),

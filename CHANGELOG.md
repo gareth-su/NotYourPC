@@ -1,4 +1,18 @@
-﻿# 0.4.11 preview
+﻿# 0.5.0-beta.1
+
+## Windows x64 公开测试版
+
+- 默认双击 F10 隐藏桌面，再双击返回。快捷键可自定义。初次使用请先试「全屏预览」，15 秒后会自动返回。
+- 需要 Computer Use 操作原窗口时，可选实验性的桌面遮罩。按 Alt + Tab 可能露出窗口信息，键盘仍可操作原窗口。允许截图后，录屏和共享可能看到桌面。敏感场景请使用带登录验证的 Windows 锁屏。
+- 支持自定义画面、场景预设和防睡眠设置。关于页、诊断和下载文件现在显示完整测试版号。
+
+## Windows x64 beta
+
+- Double-tap F10 to step away and again to return, or set your own shortcuts. Try the 15-second full-screen preview first.
+- The experimental overlay supports Computer Use. Alt + Tab may expose window details. Keystrokes still reach apps, and allowing capture may reveal the desktop in recordings or screen shares. Lock Windows and require sign-in for sensitive work.
+- Customize covers, presets and sleep prevention. About, diagnostics and downloads now include the full beta version.
+
+# 0.4.11 preview
 
 - 「偏好设置 → 关于」显示版本、版权、隐私说明和 MIT 许可全文。独立 EXE 内嵌仓库 LICENSE，构建时核对内容。
 - 在概览、保护方式和中英文使用说明中标出 Alt + Tab 可能暴露窗口信息的风险。遮罩行为保持不变。

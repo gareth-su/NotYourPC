@@ -30,9 +30,8 @@ try{
     & .\Package.ps1 -ReuseVerifiedBuild
     if ($LASTEXITCODE) {throw 'Packaging failed'}
     $out=Join-Path $PSScriptRoot ('bin\extracted-'+[Guid]::NewGuid().ToString('N'))
-    # Verify this build even when an older ZIP carries a later timestamp.
-    $version=[Version](Get-Item -LiteralPath 'bin\dontouchmypc.exe').VersionInfo.FileVersion
-    $archive=Join-Path 'bin' ('dontouchmypc-'+$version.ToString(3)+'-win-x64.zip')
+    . .\scripts\ReleaseTools.ps1
+    $archive=Join-Path 'bin' (Get-ReleaseInfo).Portable
     Expand-Archive -LiteralPath $archive -DestinationPath $out
     if((Get-FileHash "$out\dontouchmypc.exe").Hash -ne (Get-FileHash bin\dontouchmypc.exe).Hash){throw 'Payload mismatch'}
     foreach($line in Get-Content bin\SHA256SUMS.txt){

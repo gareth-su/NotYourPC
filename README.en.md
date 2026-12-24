@@ -5,14 +5,14 @@
 
 <p align="center">
   <strong>Hide your desktop. Keep background tasks running.</strong><br>
-  Windows 10 / 11 x64 · Portable · Offline · MIT
+  v0.5.0-beta.1 · Windows 10 / 11 x64 · Portable · Offline · MIT
 </p>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">User guide</a> &nbsp;·&nbsp; <a href="SECURITY.md#before-you-leave">Privacy &amp; security</a> &nbsp;·&nbsp; <a href="README.md">简体中文</a>
 </p>
 
-**Double-tap <kbd>F10</kbd> to step away. Double-tap again to return.** Useful during a build, a download or a Codex session in a shared workspace. dontouchmypc runs independently and needs no administrator privileges.
+Use a shortcut of your choice to cover your screen during a build, a download or a Codex session in a shared workspace. dontouchmypc runs independently and needs no administrator privileges.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark-english.png">
@@ -24,8 +24,8 @@
 Requires **.NET Framework 4.8**. This preview is unsigned. If you have the source, [build a portable ZIP](docs/BUILD.md#build-on-windows).
 
 1. **Run the app.** Quit any earlier version from the tray. Extract the ZIP to a permanent folder and run `dontouchmypc.exe`. To switch to English, open **偏好设置 → 软件外观**, choose **English** and save.
-2. **Try a preview.** Go to **Protection → Cover → Full-screen preview**. Check every monitor and double-tap <kbd>F10</kbd> to return. The preview ends automatically after 15 seconds.
-3. **Step away.** Double-tap <kbd>F10</kbd> and check the screen before leaving. Regular sessions have no countdown. With the default settings, holding <kbd>Esc</kbd> for 5 seconds also brings you back.
+2. **Try a preview.** Go to **Protection → Cover → Full-screen preview**. Check every monitor. Use the return shortcut to finish early or wait 15 seconds.
+3. **Step away.** By default, double-tap <kbd>F10</kbd> to enter and again to return. Change either shortcut under **Protection → Entry & return**. Check the screen before leaving. Regular sessions have no countdown. Without a PIN, holding <kbd>Esc</kbd> for 5 seconds also brings you back.
 
 ## Which method fits your task?
 
@@ -54,4 +54,4 @@ Set an idle timer, launch at sign-in or adjust sleep prevention from Overview. P
 
 **How do I quit?** Closing settings leaves the shortcut active. Once you return, right-click the crescent icon in the system tray and choose **Quit**.
 
-[Guide and command line](docs/GUIDE.en.md) · [Build and test](docs/BUILD.md#build-on-windows) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) · © 2026 gareth-su
+[Guide and command line](docs/GUIDE.en.md) · [Build and test](docs/BUILD.md#build-on-windows) · [Roadmap](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md#contributing) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE) · © 2026 gareth-su

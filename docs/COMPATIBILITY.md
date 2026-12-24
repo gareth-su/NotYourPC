@@ -1,5 +1,11 @@
 ﻿# 兼容性与实测范围 / Compatibility
 
+## 0.5.0-beta.1 · 发布候选
+
+本版只提供 Windows x64 构建。自动化构建、源码复建及发行包校验不代表物理遮挡或首次安装验收通过。Windows ARM64、macOS、Windows 32 位及 Linux 的状态见[路线图](ROADMAP.md)。遮罩下 Alt + Tab 的已知风险仍在。
+
+This beta targets Windows x64. Package verification does not establish physical screen coverage. The overlay can still expose window information via Alt + Tab. See the [platform roadmap](ROADMAP.md).
+
 ## 0.4.11 · 关于与许可
 
 在「偏好设置 → 关于」查看隐私说明和 MIT 许可。搜索 MIT 会直接进入许可页。中英文、浅深主题共用相同的 20 个视图，新增页面无需保存。构建脚本核对 EXE 内嵌许可与 LICENSE 的 SHA-256。

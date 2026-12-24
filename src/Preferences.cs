@@ -60,7 +60,7 @@ internal static class Preferences {
         x.Validate();return x;
     }
     public static string Sanitized(Options o){
-        return "dontouchmypc "+typeof(Options).Assembly.GetName().Version+
+        return "dontouchmypc "+ReleaseInfo.Version+
             "\nWindows build "+Environment.OSVersion.Version.Build+
             "\nx64 "+Environment.Is64BitProcess+
             "\nDisplay count "+System.Windows.Forms.Screen.AllScreens.Length+

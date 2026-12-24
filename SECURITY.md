@@ -2,7 +2,7 @@
 
 ## 离席前
 
-**桌面遮罩下按 Alt + Tab，可能看到原窗口的标题和缩略图。** 0.4.10 单屏测试复现了这一现象。关闭截图或鼠标穿透开关不能保证隐藏系统切换器。0.4.11 保留相同的遮挡机制。
+**桌面遮罩下按 Alt + Tab，可能看到原窗口的标题和缩略图。** 0.4.10 单屏测试复现了这一现象。关闭截图或鼠标穿透开关不能保证隐藏系统切换器。当前测试版保留相同的遮挡机制。
 
 - 只运行后台任务时，优先选择独立桌面。桌面切换可能影响依赖前台的应用和自动化。
 - 使用桌面遮罩时，键盘仍可操作原窗口。开启鼠标穿透后，本机点击同样会生效。其他窗口或系统通知可能显示在遮罩上方。
@@ -17,6 +17,12 @@
 - 登录启动使用当前用户的 Run 项。托盘命令限本机会话，没有解锁或执行任意命令的接口。
 - 反馈问题前请检查脱敏导出内容。不要提交私密截图、真实路径、密码、恢复码或原始日志。敏感问题请用私密渠道报告。
 
+## 私密报告
+
+如果发现新的隐私泄露或安全漏洞，请到项目的 GitHub 仓库，选择 **Security → Advisories → Report a vulnerability**（若已启用）。请写明完整版本号、Windows 版本、影响范围和使用虚构数据的最短复现步骤。
+
+如果没有该按钮，请仅在 Issues 中请求维护者提供私密联系方式。收到可用渠道前，请保留具体细节，不要公开复现步骤、桌面截图、配置、凭据或原始日志。[GitHub 私密报告说明](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
+
 ## Before you leave
 
 **Alt + Tab can expose window titles and thumbnails over the overlay.** Turning off capture or click-through does not guarantee that the switcher is hidden. The overlay still lets keystrokes reach your apps. Click-through also permits local clicks. Other windows, notifications, dimming or uncovered displays can reveal content. When capture is allowed, recordings and screen shares may show the underlying desktop. Stop sharing and recording, then check every monitor.
@@ -30,3 +36,9 @@ Settings, presets, notes, image paths, backups and optional records stay under `
 Media options can mute the current output or control a player. Automatic entry checks and Douyin controls can inspect player processes, window focus and audio levels without recording sound. Using the overlay shortcut may send Space to Douyin to pause or resume. Avoid text fields. Silence and manual playback changes can affect detection.
 
 Startup uses the current user's Run key. Commands are local to the session and cannot unlock the desktop. Report sensitive issues privately. Review sanitized exports before sharing and omit personal screenshots, paths, credentials and raw logs.
+
+## Private reports
+
+If enabled, use **Security → Advisories → Report a vulnerability** in the GitHub repository. Include the full version, Windows build, impact and minimal steps using dummy data.
+
+If the button is missing, open an issue asking only for a private contact method. Wait for a private channel before disclosing details. Keep reproduction steps, desktop images, configurations, credentials and logs out of public issues. [GitHub reporting guide](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)

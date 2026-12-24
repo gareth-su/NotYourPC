@@ -13,7 +13,6 @@ using Microsoft.Win32;
 using F=System.Windows.Forms;
 using D=System.Drawing;
 [assembly: AssemblyTitle("dontouchmypc")]
-[assembly: AssemblyVersion("0.4.11.0")]
 
 namespace dontouchmypc {
 internal static class StartupSetting {

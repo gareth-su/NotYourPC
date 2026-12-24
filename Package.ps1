@@ -4,11 +4,13 @@ Push-Location -LiteralPath $PSScriptRoot
 try {
     if(!$ReuseVerifiedBuild){ & .\Build.ps1 -Test }
     if ($LASTEXITCODE) { throw 'Tests failed' }
-    $version = [Version](Get-Item -LiteralPath bin\dontouchmypc.exe).VersionInfo.FileVersion
-    $label = 'dontouchmypc-' + $version.ToString(3) + '-win-x64'
+    . .\scripts\ReleaseTools.ps1
+    $release=Get-ReleaseInfo
+    Assert-ReleaseBinary $release 'bin/dontouchmypc.exe'
+    $label = 'dontouchmypc-' + $release.Version + '-win-x64'
     $root = Join-Path $PSScriptRoot ('bin\package-'+[Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path "$root\docs" -Force | Out-Null
-    Copy-Item -LiteralPath 'README.md','README.en.md','SECURITY.md','CHANGELOG.md','LICENSE','bin\dontouchmypc.exe' -Destination $root
+    Copy-Item -LiteralPath 'README.md','README.en.md','SECURITY.md','CHANGELOG.md','CONTRIBUTING.md','LICENSE','bin\dontouchmypc.exe' -Destination $root
     Copy-Item -Path 'docs\*' -Destination "$root\docs" -Recurse
     Compress-Archive -Path "$root\*" -DestinationPath "bin\$label.zip" -Force
     $hashes=foreach($path in @("bin\$label.zip",'bin\dontouchmypc.exe')){

@@ -151,8 +151,8 @@ class Checks {
                 ((Button)results.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 Check(p.Index==6 && p.Section==3 && p.Subsection==0 && !p.Dirty &&
                     p.C<TextBlock>("AboutRisk").Text.Contains("Alt + Tab"),"search opens privacy with switcher warning "+english);
-                var version=typeof(PanelView).Assembly.GetName().Version.ToString(3);
-                Check(p.C<TextBlock>("AboutVersion").Text.EndsWith(version),"About shows assembly version "+english);
+                var version=File.ReadAllText("VERSION").Trim();
+                Check(p.C<TextBlock>("AboutVersion").Text.EndsWith(version),"About shows full release version "+english);
                 find.Text="MIT";
                 ((Button)results.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 var terms=p.C<TextBox>("LicenseText");
@@ -650,6 +650,7 @@ class Checks {
         o.Note="private_note";o.Capture=true;
         var safe=Preferences.PublicCopy(o);
         Check(safe.Pin==""&&safe.Recovery==""&&safe.Note==""&&!safe.Capture&&safe.Rules=="","export excludes private information");
+        Check(Preferences.Sanitized(o).StartsWith("dontouchmypc "+File.ReadAllText("VERSION").Trim()+"\n"),"diagnostics include full release version");
         Check(!Preferences.Sanitized(o).Contains("private_note") && !Preferences.Sanitized(o).Contains(o.Pin),"diagnostic allow list");
         Preferences.Store(o);
         try{

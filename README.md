@@ -5,14 +5,14 @@
 
 <p align="center">
   <strong>离席时隐藏桌面，让后台任务继续运行。</strong><br>
-  Windows 10 / 11 x64 · 免安装 · 离线运行 · MIT
+  v0.5.0-beta.1 · Windows 10 / 11 x64 · 免安装 · 离线运行 · MIT
 </p>
 
 <p align="center">
   <a href="#快速开始">快速开始</a>　·　<a href="docs/GUIDE.md">使用手册</a>　·　<a href="SECURITY.md">隐私与安全</a>　·　<a href="README.en.md">English</a>
 </p>
 
-**双击 <kbd>F10</kbd> 离席，再双击返回。** 适合在宿舍或办公室等共享空间跑编译、下载和 Codex 任务。dontouchmypc 可独立运行，无需管理员权限。
+在宿舍或办公室，用自选快捷键遮住工作窗口，回来后接着用。适合编译、下载和 Codex 后台任务。dontouchmypc 可独立运行，无需管理员权限。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark-overview.png">
@@ -24,8 +24,8 @@
 需要 **.NET Framework 4.8**。当前为未签名预览版。如果你拿到的是源码，先[在本机生成便携包](docs/BUILD.md)。
 
 1. **打开程序**　如果旧版还在运行，先从托盘退出。将便携包解压到固定目录，打开 `dontouchmypc.exe`。
-2. **预览 15 秒**　在「离席保护 → 保护画面」点「全屏预览」。检查每块屏幕。双击 <kbd>F10</kbd> 可以提前返回，不操作也会自动结束。
-3. **正式离席**　双击 <kbd>F10</kbd>，确认画面已遮住再离开。正式保护没有倒计时。默认免密，长按 <kbd>Esc</kbd> 5 秒也能返回。
+2. **预览 15 秒**　在「离席保护 → 保护画面」点「全屏预览」。检查每块屏幕。按返回快捷键可以提前结束，不操作也会自动返回。
+3. **正式离席**　默认双击 <kbd>F10</kbd> 进入，再双击返回。可在「离席保护 → 进入与返回」更换快捷键。正式保护没有倒计时，确认画面已遮住再离开。免密时也可长按 <kbd>Esc</kbd> 5 秒返回。
 
 ## 该选哪种保护方式？
 
@@ -54,4 +54,4 @@
 
 **怎样彻底退出？** 关掉设置窗口后，快捷键仍然有效。返回桌面后，右键单击托盘里的月牙图标，选择「退出」。
 
-[使用手册与命令行](docs/GUIDE.md) · [构建与测试](docs/BUILD.md) · [更新记录](CHANGELOG.md) · [MIT 许可证](LICENSE) · © 2026 gareth-su
+[使用手册与命令行](docs/GUIDE.md) · [构建与测试](docs/BUILD.md) · [路线图](docs/ROADMAP.md) · [参与贡献](CONTRIBUTING.md) · [更新记录](CHANGELOG.md) · [MIT 许可证](LICENSE) · © 2026 gareth-su
