@@ -10,9 +10,10 @@ try{
         foreach($n in '1-1','1-2','1-3','1-4','1-5','3-1','3-2','4-1','5-1','6-1','6-2','6-3','6-4'){
             Copy-Item -LiteralPath "bin\$($prefix)section$n.png" -Destination docs
         }
-        foreach($name in 'ai-overview','english','find','solid','ink','clock','overlay','photo'){
+        foreach($name in 'ai-overview','english','english-entry','english-power','find','solid','ink','clock','overlay','photo'){
             Copy-Item -LiteralPath "bin\$prefix$name.png" -Destination docs
         }
+        Copy-Item -LiteralPath "bin\en-$($prefix)clock.png" -Destination "docs\$($prefix)english-clock.png"
     }
     if($HiddenDesktop){
         & .\bin\Checks.exe --lab --slow

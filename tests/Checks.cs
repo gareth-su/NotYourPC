@@ -890,6 +890,8 @@ class Checks {
             }
             using(var englishView=new PanelView(new Options{Theme=theme,English=true},false)){
                 Render(englishView,prefix+"english");
+                englishView.Show(3);Render(englishView,prefix+"english-power");
+                englishView.Show(1,2,0);Render(englishView,prefix+"english-entry");
                 englishView.Show(6,3,0);Render(englishView,prefix+"english-about");
             }
         }
