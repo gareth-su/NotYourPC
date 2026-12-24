@@ -97,7 +97,7 @@ internal sealed partial class Tray:IDisposable {
         icon.Visible=true;
 #endif
         icon.DoubleClick+=delegate{Open();};
-        menu.Opening+=delegate{BuildMenu();};
+        menu.Opening+=(sender,e)=>{if(step==UpdateStep.Restarting)e.Cancel=true;else BuildMenu();};
         BuildMenu();
         Refresh(current,0);
         try{Bind(current);}catch(Exception ex){warning=ex.Message;}

@@ -3,7 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 namespace NotYourPC {
-internal enum UpdateStep { Idle,Checking,Current,Available,Downloading,Ready,Later,Skipped,Offline,Invalid,Installed,Restored,InstallFailed }
+internal enum UpdateStep { Idle,Checking,Current,Available,Downloading,Ready,Later,Skipped,Offline,Invalid,Restarting,Installed,Restored,InstallFailed }
 internal sealed partial class PanelView {
     internal Action<string> UpdateAction;
     Button updateCheck,updateGet,updateInstall,updateCancel,updateLater,updateSkip;
@@ -58,6 +58,7 @@ internal sealed partial class PanelView {
             case UpdateStep.Invalid:title=T("更新文件未通过验证，请重新检查","Update could not be verified. Check again.");break;
             case UpdateStep.Offline:title=T("无法获取更新，请稍后重试","Updates unavailable. Try again later.");break;
             case UpdateStep.Installed:title=T("已更新到 ","Updated to ")+ReleaseInfo.Version;break;
+            case UpdateStep.Restarting:title=T("正在准备重启，请稍候…","Preparing to restart…");break;
             case UpdateStep.Restored:title=T("更新未完成，已恢复原版","Update failed. Previous version restored.");break;
             case UpdateStep.InstallFailed:title=T("无法安装，请确认文件名为 NotYourPC.exe 且文件夹可写","Install failed. Check the filename (NotYourPC.exe) and folder permissions.");break;
             default:title="";break;
@@ -67,7 +68,7 @@ internal sealed partial class PanelView {
         bool downloading=step==UpdateStep.Downloading,working=step==UpdateStep.Checking||downloading;
         updateProgress.Value=percent;
         updateProgress.Visibility=downloading?Visibility.Visible:Visibility.Collapsed;
-        updateCheck.Visibility=!working&&!available&&!ready?Visibility.Visible:Visibility.Collapsed;
+        updateCheck.Visibility=!working&&!available&&!ready&&step!=UpdateStep.Restarting?Visibility.Visible:Visibility.Collapsed;
         updateGet.Visibility=available?Visibility.Visible:Visibility.Collapsed;
         updateInstall.Visibility=ready?Visibility.Visible:Visibility.Collapsed;
         updateLater.Visibility=updateSkip.Visibility=available||ready?Visibility.Visible:Visibility.Collapsed;

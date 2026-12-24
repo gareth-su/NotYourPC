@@ -18,7 +18,10 @@ internal static class UpdateHost {
     }
     static int Main(string[] args){
         try{
-            if(args.Length>0 && args[0]=="--apply-update")return UpdateInstall.Apply(args);
+            if(args.Length>0 && args[0]=="--apply-update"){
+                if(File.Exists("slow-worker"))Thread.Sleep(900);
+                return UpdateInstall.Apply(args);
+            }
             if(UpdateInstall.RestartArgs(args)){
                 if(args[0]=="--updated" && File.Exists("fail-boot"))return 42;
                 UpdateInstall.Confirm(args);
@@ -29,6 +32,14 @@ internal static class UpdateHost {
             int percent=0;
             var data=UpdateFeed.Download(update,CancellationToken.None,n=>percent=n);
             if(percent!=100 || update.Notes!="Test")throw new InvalidDataException();
+            if(File.Exists("slow-worker")){
+                try{UpdateInstall.Launch(update,data,200);}
+                catch(TimeoutException){
+                    for(int i=0;i<100 && Directory.GetFiles(".",".NotYourPC-*").Length>0;i++)Thread.Sleep(100);
+                    File.WriteAllText("result","timeout "+ReleaseInfo.Version);return 0;
+                }
+                throw new Exception("Timeout unexpectedly approved");
+            }
             UpdateInstall.Launch(update,data);
             if(File.Exists("alter-staged")){
                 var path=Directory.GetFiles(".",".NotYourPC-*.exe.new")[0];

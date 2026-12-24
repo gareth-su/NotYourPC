@@ -22,7 +22,7 @@ namespace NotYourPC {
     $lf=[string][char]10
     $body=@('NotYourPC/win-x64/1','1.1.0',$binary.Length,$hash,'VGVzdA==') -join $lf
     $sig=$rsa.SignData([Text.Encoding]::ASCII.GetBytes($body),'SHA256',[Security.Cryptography.RSASignaturePadding]::Pkcs1)
-    foreach($mode in 'success','rollback','tamper'){
+    foreach($mode in 'success','rollback','tamper','timeout'){
         $dir=Join-Path $lab $mode
         [void][IO.Directory]::CreateDirectory($dir)
         Copy-Item "$lab/1.0.0.exe" "$dir/NotYourPC.exe"
@@ -37,8 +37,12 @@ namespace NotYourPC {
             [IO.File]::WriteAllText("$dir/alter-staged",'yes')
             $expected='--restored 1.0.0'
         }
+        if($mode -eq 'timeout'){
+            [IO.File]::WriteAllText("$dir/slow-worker",'yes')
+            $expected='timeout 1.0.0'
+        }
         $process=Start-Process -FilePath "$dir/NotYourPC.exe" -WorkingDirectory $dir -WindowStyle Hidden -PassThru
-        if(!$process.WaitForExit(14000)){throw 'Update handoff timed out'}
+        if(!$process.WaitForExit(35000)){throw 'Update handoff timed out'}
         for($i=0;$i -lt 200;$i++){
             if((Test-Path "$dir/result") -or (Test-Path "$dir/error")){break}
             Start-Sleep -Milliseconds 100

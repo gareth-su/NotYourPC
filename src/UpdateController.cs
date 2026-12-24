@@ -82,10 +82,18 @@ internal sealed partial class Tray {
             schedule.Save();RenderUpdates();return;
         }
         if(action!="Install" || step!=UpdateStep.Ready || package==null)return;
-        busy=true;
-        try{UpdateInstall.Launch(offer,package);}
-        catch{busy=false;ResetUpdates();step=UpdateStep.InstallFailed;RenderUpdates();return;}
-        quit=true;Application.Current.Shutdown();
+        busy=true;win.IsEnabled=false;step=UpdateStep.Restarting;RenderUpdates();
+        var selected=offer;var bytes=package;
+        ThreadPool.QueueUserWorkItem(delegate{
+            try{UpdateInstall.Launch(selected,bytes);}
+            catch{
+                Post(delegate{
+                    busy=false;win.IsEnabled=true;ResetUpdates();
+                    step=UpdateStep.InstallFailed;RenderUpdates();
+                });return;
+            }
+            Post(delegate{quit=true;Application.Current.Shutdown();});
+        });
     }
     internal void FinishUpdate(string[] args){
         step=args[0]=="--updated"?UpdateStep.Installed:UpdateStep.Restored;

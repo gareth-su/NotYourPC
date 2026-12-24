@@ -26,7 +26,14 @@ internal static class UpdateInstall {
         return info.ProductName=="NotYourPC" && info.ProductVersion==version;
     }
     // Called after the user confirmed, with all protection entry points blocked.
-    internal static void Launch(UpdateOffer offer,byte[] data){
+    static void CleanupHelper(string path){
+        Remove(path);
+        if(!File.Exists(path))return;
+        ThreadPool.QueueUserWorkItem(delegate{
+            for(int i=0;i<150 && File.Exists(path);i++){Thread.Sleep(200);Remove(path);}
+        });
+    }
+    internal static void Launch(UpdateOffer offer,byte[] data,int timeout=25000){
         offer.Check(data);
         string token=Guid.NewGuid().ToString("N");
         using(var parent=Process.GetCurrentProcess()){
@@ -44,13 +51,14 @@ internal static class UpdateInstall {
                     using(var worker=Start(helper,"--apply-update "+parent.Id+" "+token+" "+offer.Version)){
                         var timer=Stopwatch.StartNew();
                         while(!ready.WaitOne(50)){
-                            if(worker.HasExited||timer.ElapsedMilliseconds>=8000)throw new IOException();
+                            if(worker.HasExited)throw new IOException();
+                            if(timer.ElapsedMilliseconds>=timeout)throw new TimeoutException();
                         }
                         committed=commit.Set();
                         if(!committed)throw new IOException();
                     }
                 }finally{
-                    if(!committed){Remove(helper+".new");Remove(helper+".offer");Remove(helper);}
+                    if(!committed){Remove(helper+".new");Remove(helper+".offer");CleanupHelper(helper);}
                 }
             }
         }
@@ -141,9 +149,7 @@ internal static class UpdateInstall {
         if(!EventWaitHandle.TryOpenExisting(Signal(token,args[0]=="--restored"?"restored":"boot"),out signal))return;
         using(signal)signal.Set();
         string path=Helper(Path.GetDirectoryName(System.Reflection.Assembly.GetEntryAssembly().Location),token);
-        ThreadPool.QueueUserWorkItem(delegate{
-            for(int i=0;i<30 && File.Exists(path);i++){Thread.Sleep(200);Remove(path);}
-        });
+        CleanupHelper(path);
     }
 }
 }
