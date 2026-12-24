@@ -1,10 +1,10 @@
 ﻿# 兼容性与实测范围 / Compatibility
 
-## 0.5.0-beta.2 · 发布候选
+## 0.5.0-beta.2 · 首个公开测试版
 
-本版新增应用内更新。离线回归使用临时密钥和本机测试程序，验证文件替换、启动确认及失败回滚。真实 GitHub 发布、网络环境、首次运行，以及受限或被占用目录都要单独验收。验证步骤见[构建说明](BUILD.md#发布应用内更新)。
+本版新增应用内更新。[Windows 云端构建](https://github.com/gareth-su/NotYourPC/actions/runs/51615536182)通过 359 项检查及升级、回滚、篡改和超时测试。使用本版更新代码模拟较早版本，向[公开发布页](https://github.com/gareth-su/NotYourPC/releases/tag/v0.5.0-beta.2)查询，确认稳定渠道跳过测试版，测试渠道能下载并验证程序。旧版 beta.1 本身没有更新入口，需手动升级。
 
-Offline update tests exercise replacement, restart and rollback with a temporary signing identity and local test binaries. Live GitHub delivery, first run, restricted folders and locked files need separate verification.
+The Windows build passed 359 checks plus local upgrade, rollback, tampering and timeout tests. A test client using the production updater with an earlier version number verified the live GitHub download and the stable channel filter. Actual beta.1 builds require a manual upgrade. Fresh Windows profiles, restricted folders, locked files and other network environments still need separate testing.
 
 本版只提供 Windows x64 构建。自动化构建、源码复建及发行包校验不代表物理遮挡或首次安装验收通过。Windows ARM64、macOS、Windows 32 位及 Linux 的状态见[路线图](ROADMAP.md)。遮罩下 Alt + Tab 的已知风险仍在。
 

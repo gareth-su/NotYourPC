@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/gareth-su/NotYourPC/releases/download/v0.5.0-beta.2/NotYourPC-0.5.0-beta.2-win-x64.zip">Download for Windows x64 (ZIP)</a></strong> &nbsp;·&nbsp; <a href="https://github.com/gareth-su/NotYourPC/releases/tag/v0.5.0-beta.2">Standalone EXE and checksums</a>
+</p>
+
+<p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">User guide</a> &nbsp;·&nbsp; <a href="SECURITY.md#before-you-leave">Privacy &amp; security</a> &nbsp;·&nbsp; <a href="README.md">简体中文</a>
 </p>
 

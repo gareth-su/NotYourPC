@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <strong><a href="https://github.com/gareth-su/NotYourPC/releases/download/v0.5.0-beta.2/NotYourPC-0.5.0-beta.2-win-x64.zip">下载 Windows x64 便携包</a></strong>　·　<a href="https://github.com/gareth-su/NotYourPC/releases/tag/v0.5.0-beta.2">单文件版与校验值</a>
+</p>
+
+<p align="center">
   <a href="#快速开始">快速开始</a>　·　<a href="docs/GUIDE.md">使用手册</a>　·　<a href="SECURITY.md">隐私与安全</a>　·　<a href="README.en.md">English</a>
 </p>
 
