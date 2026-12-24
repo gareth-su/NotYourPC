@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dontouchmypc · 界面预览</title>
+<style>
+*{box-sizing:border-box}
+body{--paper:#f8f8f7;--ink:#20201f;--muted:#60605e;--line:#dededb;--hover:#ececea;margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 "Segoe UI Variable Text","Segoe UI","Noto Sans SC","Microsoft YaHei UI",sans-serif}
+body.dark{color-scheme:dark;--paper:#161616;--ink:#f5f5f4;--muted:#bebebb;--line:#424240;--hover:#2d2d2b}
+main{max-width:1064px;margin:20px auto;padding:0 20px}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header{justify-content:space-between;margin-bottom:16px}
+h1{font-size:20px;font-weight:600;margin:0}
+p{margin:0;color:var(--muted)}
+nav{margin:8px 0}
+button{border:0;background:transparent;color:var(--muted);padding:9px 14px;min-height:40px;border-radius:8px;cursor:pointer;font:inherit}
+button:hover{background:var(--hover)}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid #5088c1;outline-offset:1px}
+#parts button,#steps button{font-size:13px}
+#parts button[aria-pressed=true],#steps button[aria-pressed=true]{color:var(--ink);background:var(--hover)}
+#steps:empty{display:none}
+#steps:not(:empty){width:fit-content;padding:3px;border-radius:12px;border:1px solid var(--line);gap:2px}
+#steps button{min-height:32px;padding:4px 18px}
+#themes{border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+#themes button{padding:4px 16px;min-height:32px}
+header{margin-bottom:6px}
+main>p{font-size:13px;margin:16px 0 24px;text-align:center}
+img{display:block;width:100%;border-radius:10px;aspect-ratio:1024/732}
+a{display:block;margin-top:16px;border-radius:11px;border:1px solid var(--line);box-shadow:0 8px 28px #1010100a;cursor:zoom-in}
+@media(max-width:650px){main{padding:0 12px}nav{gap:4px}button{padding:6px 10px}}
+</style>
+<main>
+<header><h1>dontouchmypc · 0.4.11</h1><nav id="themes" aria-label="预览主题"></nav></header>
+<nav id="pages" aria-label="页面"></nav>
+<nav id="parts" aria-label="页内选项"></nav>
+<nav id="steps" aria-label="子页"></nav>
+<a id="zoom" href="overview.png"><img id="panel" src="overview.png" alt="离席概览"></a>
+<p>点击图片查看原图。预览不会启动保护。</p>
+</main>
+<script>
+const data=[
+ ['概览','独立桌面','桌面遮罩','遮罩 · 两项均开启','搜索设置','English'],
+ ['离席保护','保护方式','保护画面','进入与返回'],
+ ['场景预设','预设位置'],
+ ['电源与声音','电源','息屏','声音与通知'],
+ ['自动离席','触发条件','登录启动'],
+ ['离席报告','最近一次','本地历史'],
+ ['偏好设置','自检与日志','导入与导出','软件外观','关于']
+];
+const pages=document.querySelector('#pages'),parts=document.querySelector('#parts');
+const steps=document.querySelector('#steps'),directions=[[],['智能渐隐','纯色','常显时钟','文字色盘','自定义图片','时钟背景','分屏'],['进入','返回']];
+directions[3]=['隐私与安全','MIT 许可证'];
+const panel=document.querySelector('#panel'),zoom=document.querySelector('#zoom');
+function nav(row,labels,action){
+ row.replaceChildren();
+ labels.forEach((label,index)=>{
+  const b=document.createElement('button');
+  b.textContent=label;
+  b.onclick=()=>{for(const x of row.children)x.setAttribute('aria-pressed',String(x===b));action(index)};
+  row.append(b);
+ });
+ row.firstChild.click();
+}
+let page=0,part=0,step=0,dark=false;
+function show(){
+ const nested=steps.children.length>0;
+ const file=page===0?['overview','overlay','ai-overview','find','english'][part]:
+  nested && page===6?`section6-${step+3}`:
+  nested?(part===1?['section1-1','solid','clock','ink','photo','section1-2','section1-3'][step]:`section1-${step+4}`):
+  part?'section'+page+'-'+part:'page'+page;
+ panel.alt=data[page][0]+' · '+data[page][part+1]+(nested?' · '+directions[part][step]:'')+(dark?' · 深色':' · 浅色');
+ panel.src=zoom.href=(dark?'dark-':'')+file+'.png';
+}
+nav(pages,data.map(d=>d[0]),i=>nav(parts,data[i].slice(1),j=>{
+ page=i;part=j;
+ if((page===1 && part>0)||(page===6 && part===3))nav(steps,directions[part],k=>{step=k;show()});
+ else{steps.replaceChildren();show()}
+}));
+nav(document.querySelector('#themes'),['浅色','深色'],i=>{
+ dark=i===1;document.body.classList.toggle('dark',dark);show();
+});
+</script>
+</html>

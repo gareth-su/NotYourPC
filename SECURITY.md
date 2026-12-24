@@ -1,0 +1,32 @@
+﻿# 隐私与安全 / Privacy and security
+
+## 离席前
+
+**桌面遮罩下按 Alt + Tab，可能看到原窗口的标题和缩略图。** 0.4.10 单屏测试复现了这一现象。关闭截图或鼠标穿透开关不能保证隐藏系统切换器。0.4.11 保留相同的遮挡机制。
+
+- 只运行后台任务时，优先选择独立桌面。桌面切换可能影响依赖前台的应用和自动化。
+- 使用桌面遮罩时，键盘仍可操作原窗口。开启鼠标穿透后，本机点击同样会生效。其他窗口或系统通知可能显示在遮罩上方。
+- 允许截图后，兼容的捕获工具、录屏和共享屏幕可能显示原桌面。离席前请停止录屏和共享，并检查每块显示器。半透明或未覆盖的屏幕仍会显示内容。
+- 两种方式均用于防止随手偷看。返回密码仅用于本应用。程序异常退出或具有足够权限的用户可能解除遮挡。处理敏感资料时，请锁定 Windows 并要求登录验证。恢复码请单独保管。
+
+## 本机数据和权限
+
+- 应用不提供网络服务，不上传数据，没有遥测。设置、场景、留言、图片路径、备份、可选历史与诊断保存在当前用户的 `%LOCALAPPDATA%\dontouchmypc`。图片从本地读取。请勿公开原始文件。
+- 启用活动统计后，报告会包含输入活动的时间和次数。应用检查快捷键与返回手势，不记录具体按键内容。离席历史与诊断默认关闭，已有记录可在应用中清理。PIN 与恢复码保存为加盐校验值。
+- 媒体选项可能控制系统播放器或静音当前输出设备。为判断是否跳过自动离席或暂停抖音，应用可检查播放器进程、窗口焦点和音频输出强弱，不录音。用快捷键进入桌面遮罩时，暂停或续播可能向抖音发送空格。请避开输入框。无声片段和手动切换视频会影响判断。
+- 登录启动使用当前用户的 Run 项。托盘命令限本机会话，没有解锁或执行任意命令的接口。
+- 反馈问题前请检查脱敏导出内容。不要提交私密截图、真实路径、密码、恢复码或原始日志。敏感问题请用私密渠道报告。
+
+## Before you leave
+
+**Alt + Tab can expose window titles and thumbnails over the overlay.** Turning off capture or click-through does not guarantee that the switcher is hidden. The overlay still lets keystrokes reach your apps. Click-through also permits local clicks. Other windows, notifications, dimming or uncovered displays can reveal content. When capture is allowed, recordings and screen shares may show the underlying desktop. Stop sharing and recording, then check every monitor.
+
+Use the isolated desktop for background jobs. Switching desktops can interrupt foreground automation. Both modes provide casual privacy. An app PIN only controls return through this tool. For sensitive work, lock Windows and require sign-in. Store recovery codes separately.
+
+## Local data and controls
+
+Settings, presets, notes, image paths, backups and optional records stay under `%LOCALAPPDATA%\dontouchmypc`. There is no telemetry or upload. Activity counting records times and counts without logging typed content. History and diagnostics are off by default. PINs and recovery codes are stored as salted verifiers.
+
+Media options can mute the current output or control a player. Automatic entry checks and Douyin controls can inspect player processes, window focus and audio levels without recording sound. Using the overlay shortcut may send Space to Douyin to pause or resume. Avoid text fields. Silence and manual playback changes can affect detection.
+
+Startup uses the current user's Run key. Commands are local to the session and cannot unlock the desktop. Report sensitive issues privately. Review sanitized exports before sharing and omit personal screenshots, paths, credentials and raw logs.
