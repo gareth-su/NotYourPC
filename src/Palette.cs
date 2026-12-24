@@ -6,7 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     // RGB persists across runs. Preserve hue locally when passing through gray or black.
     internal static int Spectrum(double hue,double saturation,double value){

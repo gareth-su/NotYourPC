@@ -1,4 +1,4 @@
-# dontouchmypc user guide
+# NotYourPC user guide
 
 [Home](../README.en.md) · [简体中文](GUIDE.md) · [Build](BUILD.md#build-on-windows) · [Compatibility](COMPATIBILITY.md) · [Privacy](../SECURITY.md#before-you-leave)
 
@@ -6,7 +6,9 @@ Start with the **isolated desktop** for background tasks. If you need screenshot
 
 ## First run
 
-1. Quit any earlier version of dontouchmypc or AwayLock from the tray. Extract the portable ZIP and run `dontouchmypc.exe`. The unsigned preview requires Windows 10 or 11 x64 and .NET Framework 4.8.
+**Upgrading from dontouchmypc?** If you enabled launch at sign-in, turn it off in the old version and save before quitting from the tray. Enable it again in NotYourPC if needed. Update shortcuts and scripts to point to `NotYourPC.exe`.
+
+1. Quit any earlier version of NotYourPC or AwayLock from the tray. Extract the portable ZIP and run `NotYourPC.exe`. The unsigned preview requires Windows 10 or 11 x64 and .NET Framework 4.8.
 2. To change the language, open **偏好设置 → 软件外观**, select **English** and save at the upper right. You can also preview the system theme, light, dark or six color schemes.
 3. Run the checks under **Preferences**. Open **Protection → Cover → Full-screen preview**. Check every monitor, then tap F10 twice within 600 ms, releasing between taps. Try Fn if needed. The preview ends after 15 seconds and applies your audio settings.
 4. Test entry from your desktop using the shortcut. Regular sessions have no timeout. To return, double-tap F10 again or hold Esc for 5 seconds. If a PIN is enabled, either action opens verification.
@@ -73,10 +75,10 @@ When media skipping is enabled, automatic entry checks for audible foreground Do
 With the tray running, use PowerShell. The status command pipes the GUI program's response into the console. The second and third examples start protection and require saved presets in the indicated slots.
 
 ~~~powershell
-.\dontouchmypc.exe --status | Out-String
-.\dontouchmypc.exe --protect --preset 2 | Out-String
+.\NotYourPC.exe --status | Out-String
+.\NotYourPC.exe --protect --preset 2 | Out-String
 $job = Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile -Command Start-Sleep -Seconds 60" -WindowStyle Hidden -PassThru
-.\dontouchmypc.exe --protect --preset 3 --pid $job.Id | Out-String
+.\NotYourPC.exe --protect --preset 3 --pid $job.Id | Out-String
 ~~~
 
 Use slots 1–6. Empty slots are rejected. Legacy slot aliases still work with saved presets. When the specified process ends, the app releases its sleep prevention request and keeps the cover in place. There is no remote unlock command.
@@ -87,7 +89,7 @@ An `accepted` response means the request was queued. Check the display before le
 
 An unexpected exit opens a report. Check the screen immediately. The latest warning stays visible until acknowledged or cleared.
 
-Settings, presets and optional history are under `%LOCALAPPDATA%\dontouchmypc`. On first run, the app can import earlier AwayLock settings. Keep the `.good` backups. History and diagnostics are off by default. The app does not log the keys you type. See [privacy and local data](../SECURITY.md#local-data-and-controls).
+Fresh installs store settings, presets and optional history under `%LOCALAPPDATA%\NotYourPC`. If only the old `%LOCALAPPDATA%\dontouchmypc` folder exists, the app keeps using it. If both exist, it uses the new one. On first run, the app can import earlier AwayLock settings. Keep the `.good` backups. History and diagnostics are off by default. The app does not log the keys you type. See [privacy and local data](../SECURITY.md#local-data-and-controls).
 
 To remove the app, turn off launch at sign-in, save and quit from the tray. Delete the executable. Delete the data folder only if you also want to remove your settings and records.
 

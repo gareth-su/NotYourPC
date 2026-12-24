@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     readonly List<string> icons=new List<string>();
     readonly Dictionary<StackPanel,List<string>> words=new Dictionary<StackPanel,List<string>>();

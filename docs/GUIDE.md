@@ -1,4 +1,4 @@
-# dontouchmypc 使用手册
+# NotYourPC 使用手册
 
 [首页](../README.md) · [English](GUIDE.en.md) · [构建](BUILD.md) · [兼容性](COMPATIBILITY.md) · [隐私与安全](../SECURITY.md)
 
@@ -6,7 +6,9 @@
 
 ## 第一次使用
 
-1. 先从系统托盘退出旧版 dontouchmypc 或 AwayLock。将便携包解压到固定位置，运行 `dontouchmypc.exe`。预览版未签名。需要 .NET Framework 4.8。若系统阻止运行，先检查来源和校验值，或自行构建。
+**从 dontouchmypc 升级**　如果启用过登录启动，建议先在旧版关闭并保存，再从托盘退出。打开 NotYourPC 后，按需重新启用登录启动并保存。快捷方式和自动化脚本也请改为指向 `NotYourPC.exe`。
+
+1. 先从系统托盘退出旧版 NotYourPC 或 AwayLock。将便携包解压到固定位置，运行 `NotYourPC.exe`。预览版未签名。需要 .NET Framework 4.8。若系统阻止运行，先检查来源和校验值，或自行构建。
 2. 在「偏好设置 → 自检与日志」检查快捷键和桌面接口。打开「离席保护 → 保护画面」，点「全屏预览」，确认所有屏幕被覆盖，在 0.6 秒内按下、松开、再按 F10 尝试提前返回。若功能键控制音量，可按住 Fn 或更换快捷键。15 秒后自动返回。预览不保存配置，不关闭物理显示器。若启用了音频控制，预览也会触发它。
 3. 正式保护没有倒计时。免密时长按 Esc 5 秒也可退出。不要将此工具当作身份验证。关闭设置窗口后驻留托盘，右键可退出、暂停、选择场景或切换自启。启用自启后请保持 EXE 路径不变。
 4. 原桌面上的 F10 仍可能传给前台程序。调试、游戏时改用组合键。请目视确认画面切换再离开。
@@ -93,17 +95,19 @@
 托盘已运行时在 PowerShell 中执行。GUI 程序需通过管道读取返回值。
 
 ~~~powershell
-.\dontouchmypc.exe --status | Out-String
-.\dontouchmypc.exe --protect --preset 2 | Out-String
+.\NotYourPC.exe --status | Out-String
+.\NotYourPC.exe --protect --preset 2 | Out-String
 $job = Start-Process -FilePath "powershell.exe" -ArgumentList "-NoProfile -Command Start-Sleep -Seconds 60" -WindowStyle Hidden -PassThru
-.\dontouchmypc.exe --protect --preset 3 --pid $job.Id | Out-String
+.\NotYourPC.exe --protect --preset 3 --pid $job.Id | Out-String
 ~~~
 
 预设按位置编号 `1`–`6` 调用，示例需要事先存入对应位置。空位会拒绝请求。旧命令别名只映射已保存的位置。PID 只关联本次保护的电源请求，进程退出后仍保留遮挡，不会替你解锁。它不会判断 Codex 的对话是否完成。`accepted` 表示已受理，仍需确认画面。`session-active` 包括准备和恢复阶段。返回码 2 表示未运行，3 忙，4 拒绝，5 超时或不可用，64 参数错误。没有远程解锁接口。
 
 ## 本机数据与卸载
 
-设置、独立预设和可选历史位于 `%LOCALAPPDATA%\dontouchmypc`，首次运行可读取同级 AwayLock 设置。主配置和各预设的 .good 文件用于核对已确认设置，请保留。主配置损坏或缺失时，若已载入备份，可直接点「保存」重建主配置。停用记录后仍按已保存期限清理旧历史。全屏预览不会写入历史。只有已保存设置与草稿均开启诊断时，预览才写入诊断日志。
+新安装使用 `%LOCALAPPDATA%\NotYourPC`。如果只有旧版 `%LOCALAPPDATA%\dontouchmypc` 目录，程序继续在原目录读写，保留设置、预设、备份和历史。两个目录都存在时优先使用新目录，不会合并或删除旧数据。
+
+首次运行可读取同级 AwayLock 设置。主配置和各预设的 .good 文件用于核对已确认设置，请保留。主配置损坏或缺失时，若已载入备份，可直接点「保存」重建主配置。停用记录后仍按已保存期限清理旧历史。全屏预览不会写入历史。只有已保存设置与草稿均开启诊断时，预览才写入诊断日志。
 
 历史和诊断默认关闭，记录活动次数和时间，不存按键内容。界面可清空，近期报告最多展示 100 项。PIN 与恢复码为加盐校验值。配置导出剔除 PIN、留言、图片和显示器标识。自启通过当前用户的 Run 项管理。
 

@@ -4,12 +4,13 @@ using System.Diagnostics;
 using System.IO.MemoryMappedFiles;
 using System.Threading;
 using System.Text;
-namespace dontouchmypc {
+namespace NotYourPC {
 // Per-session bounded requests. No shell execution or unlock commands.
 internal sealed class Remote:IDisposable {
 #if TEST
-    const string Name=@"Local\dontouchmypc_laboratory_v1";
+    const string Name=@"Local\NotYourPC_laboratory_v1";
 #else
+    // Existing tray clients use the same protocol and single-instance signal.
     const string Name=@"Local\dontouchmypc_ipc_v1";
 #endif
     readonly MemoryMappedFile file;

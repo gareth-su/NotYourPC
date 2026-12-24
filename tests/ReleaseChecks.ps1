@@ -17,10 +17,10 @@ function Assert-Rejected {
 }
 
 $plan = @(Get-DraftArguments $release $Folder 'owner/repository')
-$expected = @('release','create',$release.Tag,'--repo','owner/repository','--draft','--verify-tag','--title',("dontouchmypc "+$release.Tag))
+$expected = @('release','create',$release.Tag,'--repo','owner/repository','--draft','--verify-tag','--title',("NotYourPC "+$release.Tag))
 if ($release.Version.Contains('-')) { $expected += '--prerelease' }
 $expected += '--notes-file',(Join-Path $Folder 'RELEASE.md')
-foreach ($file in 'dontouchmypc.exe',$release.Portable,$release.Source,'SHA256SUMS.txt') {
+foreach ($file in 'NotYourPC.exe',$release.Portable,$release.Source,'SHA256SUMS.txt') {
     $expected += Join-Path $Folder $file
 }
 if (($plan -join '|') -cne ($expected -join '|')) { throw 'Unexpected draft command' }

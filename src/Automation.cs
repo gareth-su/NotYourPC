@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed class Automation {
     public DateTime HotkeysUntil,AutoUntil;
     public readonly Stopwatch Elapsed=Stopwatch.StartNew();
@@ -68,7 +68,7 @@ internal static class Diagnostics {
         bool ret=ownedReturn || Native.RegisterHotKey(window,121,0x4000|o.ReturnModifiers,o.ReturnKey);
         if(ret && !ownedReturn)Native.UnregisterHotKey(window,121);
         msg+="\n"+o.T("返回快捷键（当前桌面）   ","Return on current desktop   ")+(ret?yes:no);
-        IntPtr desk=Native.CreateDesktop("dontouchmypc_test_"+Guid.NewGuid().ToString("N"),IntPtr.Zero,IntPtr.Zero,0,0x103,IntPtr.Zero);
+        IntPtr desk=Native.CreateDesktop("NotYourPC_test_"+Guid.NewGuid().ToString("N"),IntPtr.Zero,IntPtr.Zero,0,0x103,IntPtr.Zero);
         msg+="\n"+o.T("创建独立桌面   ","Desktop creation   ")+(desk!=IntPtr.Zero?yes:no);
         if(desk!=IntPtr.Zero)Native.CloseDesktop(desk);
         msg+="\n"+o.T("当前电源策略   ","Power policy   ")+(PowerLease.Want(o,0,Native.Power())?o.T("将请求保持唤醒","Request awake"):o.T("遵循系统","System plan"));

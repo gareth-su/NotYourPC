@@ -6,7 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     string SwitcherRisk {
         get{return T("按 Alt + Tab 可能看到窗口标题和缩略图。","Alt + Tab may reveal window titles and thumbnails.");}
@@ -18,7 +18,7 @@ internal sealed partial class PanelView {
     }
     void About(){
         var version=ReleaseInfo.Version;
-        Tab(T("关于","About"),"关于 版本 版权 about version copyright dontouchmypc "+version);
+        Tab(T("关于","About"),"关于 版本 版权 about version copyright NotYourPC "+version);
         var header=new DockPanel{Margin=new Thickness(0,26,0,4)};
         header.Children.Add(new Viewbox{Width=42,Height=42,Margin=new Thickness(0,0,16,0),
             Child=new ContentPresenter{ContentTemplate=(DataTemplate)Root.Resources["BrandMark"]}});
@@ -27,7 +27,7 @@ internal sealed partial class PanelView {
         fields["AboutVersion"]=release;
         DockPanel.SetDock(release,Dock.Right);header.Children.Add(release);
         var brand=new StackPanel();
-        brand.Children.Add(new TextBlock{Text="dontouchmypc",FontSize=23,FontWeight=FontWeights.SemiBold,
+        brand.Children.Add(new TextBlock{Text="NotYourPC",FontSize=23,FontWeight=FontWeights.SemiBold,
             FontFamily=(FontFamily)Root.Resources["DisplayFont"]});
         var copyright=licenseText.Split('\n').First(line=>line.StartsWith("Copyright ",StringComparison.Ordinal))
             .Trim().Replace("Copyright (c)","©");

@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 [ComImport,Guid("D666063F-1587-4E43-81F1-B948E807363F"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 interface IAudioDevice {
     void Activate(ref Guid id,int ctx,IntPtr param,out ISessionManager manager);

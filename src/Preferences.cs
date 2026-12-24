@@ -5,7 +5,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class Preferences {
     public static string Previous {get{return Options.FileName+".good";}}
     public static string Legacy {get{return Path.GetFullPath(Path.Combine(Records.Dir,"..","AwayLock","options.xml"));}}
@@ -60,7 +60,7 @@ internal static class Preferences {
         x.Validate();return x;
     }
     public static string Sanitized(Options o){
-        return "dontouchmypc "+ReleaseInfo.Version+
+        return "NotYourPC "+ReleaseInfo.Version+
             "\nWindows build "+Environment.OSVersion.Version.Build+
             "\nx64 "+Environment.Is64BitProcess+
             "\nDisplay count "+System.Windows.Forms.Screen.AllScreens.Length+
@@ -73,16 +73,16 @@ internal sealed partial class PanelView {
     partial void ExtraTools(){
         Buttons(Btn(T("查看日志","View log"),()=>{
             string data=Records.Recent("diagnostics.txt");
-            MessageBox.Show(data==""?T("没有日志。","No diagnostics."):data,"dontouchmypc");
+            MessageBox.Show(data==""?T("没有日志。","No diagnostics."):data,"NotYourPC");
         }),Btn(T("导出脱敏诊断","Export diagnostics"),()=>{
-            var save=new SaveFileDialog{Filter="Text|*.txt",FileName="dontouchmypc-report.txt"};
+            var save=new SaveFileDialog{Filter="Text|*.txt",FileName="NotYourPC-report.txt"};
             if(save.ShowDialog()==true)File.WriteAllText(save.FileName,Preferences.Sanitized(o));
         },"download"));
         Tab(T("导入与导出","Import & export"));
         Group("");
         Help(T("导入后需保存才生效。导出会移除密码、历史、留言、图片和屏幕标识，并关闭截图和鼠标操作原窗口的选项。","Review before saving. Excludes credentials, history, notes, images and display IDs. Sharing options reset."));
         Buttons(Btn(T("导出设置","Export"),()=>{
-            var save=new SaveFileDialog{Filter="XML|*.xml",FileName="dontouchmypc.xml"};
+            var save=new SaveFileDialog{Filter="XML|*.xml",FileName="NotYourPC.xml"};
             if(save.ShowDialog()!=true)return;
             string path=Path.GetFullPath(save.FileName);
             if(path.StartsWith(Records.Dir+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)||

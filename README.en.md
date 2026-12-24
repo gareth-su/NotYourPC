@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cover-dark.svg">
-  <img src="docs/brand/cover-light.svg" alt="dontouchmypc" width="100%">
+  <img src="docs/brand/cover-light.svg" alt="NotYourPC" width="100%">
 </picture>
 
 <p align="center">
@@ -12,7 +12,7 @@
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp; <a href="docs/GUIDE.en.md">User guide</a> &nbsp;·&nbsp; <a href="SECURITY.md#before-you-leave">Privacy &amp; security</a> &nbsp;·&nbsp; <a href="README.md">简体中文</a>
 </p>
 
-Use a shortcut of your choice to cover your screen during a build, a download or a Codex session in a shared workspace. dontouchmypc runs independently and needs no administrator privileges.
+Use a shortcut of your choice to cover your screen during a build, a download or a Codex session in a shared workspace. NotYourPC runs independently and needs no administrator privileges.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark-english.png">
@@ -23,7 +23,7 @@ Use a shortcut of your choice to cover your screen during a build, a download or
 
 Requires **.NET Framework 4.8**. This preview is unsigned. If you have the source, [build a portable ZIP](docs/BUILD.md#build-on-windows).
 
-1. **Run the app.** Quit any earlier version from the tray. Extract the ZIP to a permanent folder and run `dontouchmypc.exe`. To switch to English, open **偏好设置 → 软件外观**, choose **English** and save.
+1. **Run the app.** Quit any earlier version from the tray. Extract the ZIP to a permanent folder and run `NotYourPC.exe`. To switch to English, open **偏好设置 → 软件外观**, choose **English** and save.
 2. **Try a preview.** Go to **Protection → Cover → Full-screen preview**. Check every monitor. Use the return shortcut to finish early or wait 15 seconds.
 3. **Step away.** By default, double-tap <kbd>F10</kbd> to enter and again to return. Change either shortcut under **Protection → Entry & return**. Check the screen before leaving. Regular sessions have no countdown. Without a PIN, holding <kbd>Esc</kbd> for 5 seconds also brings you back.
 

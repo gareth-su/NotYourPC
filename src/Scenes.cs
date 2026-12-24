@@ -3,7 +3,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Diagnostics;
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class Scenes {
     // These identifiers are storage keys for existing files, never templates.
     static readonly string[] ids={"break","dorm","render","music","ai","display"};
@@ -136,7 +136,7 @@ internal sealed partial class PanelView {
         }
     }
     bool ConfirmScene(string prompt){
-        return MessageBox.Show(Window.GetWindow(Root),prompt+"\n"+SlotNumber(SceneIndex),"dontouchmypc",
+        return MessageBox.Show(Window.GetWindow(Root),prompt+"\n"+SlotNumber(SceneIndex),"NotYourPC",
             MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
     }
     void StoreScene(bool rename){
@@ -202,7 +202,7 @@ internal sealed partial class Tray {
             }
             parent.DropDownItems.Add((n+1)+"   "+(name==""?T("位置 ","Slot ")+(n+1):name.Replace("&","&&")),null,delegate{
                 try{var x=Scenes.With(n,current);Post(()=>Begin(x,false));}
-                catch(Exception ex){MessageBox.Show(ex.Message,"dontouchmypc");}
+                catch(Exception ex){MessageBox.Show(ex.Message,"NotYourPC");}
             });
         }
     }

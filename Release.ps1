@@ -44,19 +44,19 @@ try {
     $null = Get-ReleaseInfo -Root $source -Tag $release.Tag
     & (Join-Path $source 'Package.ps1') | Out-Host
     if ($LASTEXITCODE) { throw 'Portable build failed' }
-    foreach ($file in 'dontouchmypc.exe',$release.Portable) {
+    foreach ($file in 'NotYourPC.exe',$release.Portable) {
         Copy-Item -LiteralPath (Join-Path $source "bin/$file") -Destination $bundle
     }
     $expanded = Join-Path $stage 'portable'
     [IO.Compression.ZipFile]::ExtractToDirectory((Join-Path $bundle $release.Portable),$expanded)
-    $expected = @('README.md','README.en.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','dontouchmypc.exe')
+    $expected = @('README.md','README.en.md','SECURITY.md','CONTRIBUTING.md','CHANGELOG.md','LICENSE','NotYourPC.exe')
     $expected += @($files | Where-Object { $_ -clike 'docs/*' })
     $actual = @(Get-ChildItem -LiteralPath $expanded -File -Recurse -Force | ForEach-Object {
         $_.FullName.Substring($expanded.Length + 1).Replace('\','/')
     })
     if (Compare-Object $expected $actual -CaseSensitive) { throw 'Portable ZIP content mismatch' }
     foreach ($file in $expected) {
-        $dir = if ($file -eq 'dontouchmypc.exe') { $bundle } else { $source }
+        $dir = if ($file -eq 'NotYourPC.exe') { $bundle } else { $source }
         if ((Get-FileHash -LiteralPath (Join-Path $dir $file)).Hash -ne
             (Get-FileHash -LiteralPath (Join-Path $expanded $file)).Hash) { throw "Portable file mismatch: $file" }
     }

@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class Artwork {
     public static bool Selected(string list,string name,bool primary){
         return list=="all" || (list=="primary" && primary) || list.Contains("|"+name+"|");

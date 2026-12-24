@@ -12,12 +12,26 @@ using System.Threading;
 using Microsoft.Win32;
 using F=System.Windows.Forms;
 using D=System.Drawing;
-[assembly: AssemblyTitle("dontouchmypc")]
+[assembly: AssemblyTitle("NotYourPC")]
+[assembly: AssemblyProduct("NotYourPC")]
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class StartupSetting {
     const string Path=@"Software\Microsoft\Windows\CurrentVersion\Run";
-    const string Name="dontouchmypc";
+    const string Current="NotYourPC", Previous="dontouchmypc";
+    internal static string EntryName(object current,object previous){
+        // Reuse the former app's slot only on explicit opt-in, avoiding two login launches.
+        string value=previous as string;
+        if(current==null && value!=null && value.StartsWith("\"",StringComparison.Ordinal) &&
+            (value.EndsWith("\\dontouchmypc.exe\" --tray",StringComparison.OrdinalIgnoreCase) ||
+             value.EndsWith("\\NotYourPC.exe\" --tray",StringComparison.OrdinalIgnoreCase)))return Previous;
+        return Current;
+    }
+    static string Name{get{
+        using(var key=Registry.CurrentUser.OpenSubKey(Path)){
+            return key==null?Current:EntryName(key.GetValue(Current),key.GetValue(Previous));
+        }
+    }}
     static string Command{get{return "\""+F.Application.ExecutablePath+"\" --tray";}}
     public static bool Enabled {get{return (Registry.GetValue(@"HKEY_CURRENT_USER\"+Path,Name,null) as string)==Command;}}
     public static void Set(bool enabled){
@@ -25,8 +39,9 @@ internal static class StartupSetting {
         throw new InvalidOperationException("Startup changes are disabled in tests.");
 #else
         using(var key=Registry.CurrentUser.CreateSubKey(Path)){
-            if(enabled)key.SetValue(Name,Command);
-            else if((key.GetValue(Name) as string)==Command)key.DeleteValue(Name,false);
+            var name=EntryName(key.GetValue(Current),key.GetValue(Previous));
+            if(enabled)key.SetValue(name,Command);
+            else if((key.GetValue(name) as string)==Command)key.DeleteValue(name,false);
         }
 #endif
     }
@@ -65,7 +80,7 @@ internal sealed partial class Tray:IDisposable {
         }
         if(repairSettings)warning=T("已载入上次保存的设置。请检查后保存，修复主配置。","Loaded the backup. Review and save to repair your settings.");
         double scale=Math.Min(1,Math.Min((SystemParameters.WorkArea.Width-36)/PanelView.W,(SystemParameters.WorkArea.Height-64)/PanelView.H));
-        win=new Window{Title="dontouchmypc",Width=PanelView.W*scale,Height=PanelView.H*scale,WindowStyle=WindowStyle.None,
+        win=new Window{Title="NotYourPC",Width=PanelView.W*scale,Height=PanelView.H*scale,WindowStyle=WindowStyle.None,
             WindowStartupLocation=WindowStartupLocation.CenterScreen,ResizeMode=ResizeMode.CanMinimize};
         win.PreviewKeyDown+=(sender,e)=>{
             if(e.Key==System.Windows.Input.Key.K && System.Windows.Input.Keyboard.Modifiers==System.Windows.Input.ModifierKeys.Control && view!=null){
@@ -76,7 +91,7 @@ internal sealed partial class Tray:IDisposable {
         win.StateChanged+=delegate{if(win.WindowState==WindowState.Minimized){win.Hide();auto.Restart();}};
         hwnd=new WindowInteropHelper(win).EnsureHandle();
         HwndSource.FromHwnd(hwnd).AddHook(WatchKey);
-        icon=new F.NotifyIcon{Text="dontouchmypc",Icon=D.Icon.ExtractAssociatedIcon(F.Application.ExecutablePath),
+        icon=new F.NotifyIcon{Text="NotYourPC",Icon=D.Icon.ExtractAssociatedIcon(F.Application.ExecutablePath),
             ContextMenuStrip=menu};
 #if !TEST
         icon.Visible=true;
@@ -112,7 +127,7 @@ internal sealed partial class Tray:IDisposable {
         next.C<Button>("Save").Click+=delegate{Save();};
         next.C<Button>("Go").Click+=delegate{if(!view.Dirty || Save())Begin(current,false);};
         next.C<Button>("Revert").Click+=delegate{
-            if(view.Dirty && MessageBox.Show(win,T("放弃未保存的更改？已存入的场景不受影响。","Discard unsaved changes? Stored presets will be kept."),"dontouchmypc",
+            if(view.Dirty && MessageBox.Show(win,T("放弃未保存的更改？已存入的场景不受影响。","Discard unsaved changes? Stored presets will be kept."),"NotYourPC",
                 MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes)DiscardDraft();
         };
         next.C<Button>("Try").Click+=delegate{Begin(view.Read(),true);};
@@ -155,14 +170,14 @@ internal sealed partial class Tray:IDisposable {
         var review=view.C<Button>("ReviewError");
         review.Content=T("查看保护异常","Review failure");
         review.Visibility=alert!=""?Visibility.Visible:Visibility.Collapsed;
-        string tip=label==""?"dontouchmypc":"dontouchmypc · "+(alert!="" && (missing || auto.HotkeysPaused)?T("保护异常 · ","Failure · "):"")+label;
+        string tip=label==""?"NotYourPC":"NotYourPC · "+(alert!="" && (missing || auto.HotkeysPaused)?T("保护异常 · ","Failure · "):"")+label;
         if(icon.Text!=tip)icon.Text=tip;
     }
     void ReviewError(){
         if(alert=="" || busy)return;
         Open();
         string shown=alert;
-        if(MessageBox.Show(win,shown+"\n\n"+T("确认已读并清除提示？","Acknowledge this warning?"),"dontouchmypc",
+        if(MessageBox.Show(win,shown+"\n\n"+T("确认已读并清除提示？","Acknowledge this warning?"),"NotYourPC",
             MessageBoxButton.YesNo,MessageBoxImage.Warning)==MessageBoxResult.Yes && alert==shown){
             alert="";UpdateStatus();
         }
@@ -179,7 +194,7 @@ internal sealed partial class Tray:IDisposable {
     }
     F.ToolStripMenuItem Item(string caption,Action call){
         var it=new F.ToolStripMenuItem(caption);
-        it.Click+=delegate{try{call();}catch(Exception ex){MessageBox.Show(ex.Message,"dontouchmypc");}};
+        it.Click+=delegate{try{call();}catch(Exception ex){MessageBox.Show(ex.Message,"NotYourPC");}};
         menu.Items.Add(it);return it;
     }
     void Pause(bool keys,int mins){
@@ -194,7 +209,7 @@ internal sealed partial class Tray:IDisposable {
         foreach(int minutes in new[]{0,30,60,-1}){
             int m=minutes;
             parent.DropDownItems.Add(m==0?T("恢复","Resume"):m<0?T("暂停至手动恢复","Pause until resumed"):T("暂停 ","Pause ")+m+" min",null,delegate{
-                try{Pause(keys,m);}catch(Exception ex){MessageBox.Show(ex.Message,"dontouchmypc");}
+                try{Pause(keys,m);}catch(Exception ex){MessageBox.Show(ex.Message,"NotYourPC");}
             });
         }
     }
@@ -236,7 +251,7 @@ internal sealed partial class Tray:IDisposable {
         }
         UpdateStatus();
         auto.Tick(current,win.IsVisible||menu.Visible||editing||!win.IsEnabled,
-            ()=>icon.ShowBalloonTip(10000,"dontouchmypc",T("10 秒后进入离席保护，移动鼠标即可取消。","Protecting in 10 seconds. Move mouse to cancel."),F.ToolTipIcon.Info),
+            ()=>icon.ShowBalloonTip(10000,"NotYourPC",T("10 秒后进入离席保护，移动鼠标即可取消。","Protecting in 10 seconds. Move mouse to cancel."),F.ToolTipIcon.Info),
             ()=>{if(!busy&&!win.IsVisible&&!menu.Visible)Begin(current,false);},Post);
     }
     string bound;
@@ -271,7 +286,7 @@ internal sealed partial class Tray:IDisposable {
             if(!o.Count)last="";
             current=o;auto.Restart();AfterSave();Refresh(current,view.Index);
             return true;
-        }catch(Exception ex){MessageBox.Show(win,ex.Message,"dontouchmypc");return false;}
+        }catch(Exception ex){MessageBox.Show(win,ex.Message,"NotYourPC");return false;}
         finally{editing=false;}
     }
     IntPtr WatchKey(IntPtr h,int msg,IntPtr w,IntPtr l,ref bool handled){
@@ -284,7 +299,7 @@ internal sealed partial class Tray:IDisposable {
     void Begin(Options o,bool trial,System.Diagnostics.Process task=null,bool remote=false,bool shortcut=false){
         if(busy||editing||(!win.IsVisible && cooldown.ElapsedMilliseconds<550)){if(task!=null)task.Dispose();if(remote)throw new InvalidOperationException();return;}
         try{o.Validate();ValidateStart(o,trial);}
-        catch(Exception ex){if(task!=null)task.Dispose();if(remote)throw;MessageBox.Show(win,ex.Message,"dontouchmypc");return;}
+        catch(Exception ex){if(task!=null)task.Dispose();if(remote)throw;MessageBox.Show(win,ex.Message,"NotYourPC");return;}
         var playerWindow=DouyinLease.AllowShortcut(o,shortcut,trial)?DouyinLease.Foreground():IntPtr.Zero;
         bool visible=win.IsVisible;busy=true;poll.Stop();gesture.Reset();auto.Restart();win.Hide();
         YieldEntry(o);
@@ -361,15 +376,16 @@ internal static class Program {
             EventWaitHandle legacy;
             if(EventWaitHandle.TryOpenExisting(@"Local\AwayLock_Show_v1",out legacy)){
                 legacy.Dispose();
-                MessageBox.Show("请先从托盘退出 AwayLock，避免快捷键冲突。\nExit AwayLock from the tray first.","dontouchmypc");return 2;
+                MessageBox.Show("请先从托盘退出 AwayLock，避免快捷键冲突。\nExit AwayLock from the tray first.","NotYourPC");return 2;
             }
+            // Keep the existing single-instance signal so either version sees the other.
             using(var show=new EventWaitHandle(false,EventResetMode.AutoReset,@"Local\dontouchmypc_Show_v1",out fresh)){
                 if(!fresh){show.Set();return 0;}
                 var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
                 using(var tray=new Tray(args.Length>0 && args[0]=="--tray",show))app.Run();
             }
             return 0;
-        }catch(Exception e){if(args.Length==0 || args[0]!="--cover")MessageBox.Show(e.Message,"dontouchmypc");return 1;}
+        }catch(Exception e){if(args.Length==0 || args[0]!="--cover")MessageBox.Show(e.Message,"NotYourPC");return 1;}
     }
 }
 }

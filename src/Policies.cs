@@ -9,7 +9,7 @@ using System.Drawing;
 using System.Text;
 using System.Xml.Serialization;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class PinGate {
     public static bool Valid(string value){
         try{return Convert.FromBase64String(value).Length==48;}catch{return false;}
@@ -38,6 +38,13 @@ internal static class PinGate {
     }
 }
 internal static class Wire {
+    const string Prefix="NotYourPC_";
+    internal static string NewSessionName(){return Prefix+Guid.NewGuid().ToString("N");}
+    internal static bool ValidSessionName(string id){
+        Guid session;
+        return id!=null && id.StartsWith(Prefix,StringComparison.Ordinal) && id.Length==Prefix.Length+32 &&
+            Guid.TryParseExact(id.Substring(Prefix.Length),"N",out session);
+    }
     public const int Size=131072;
     public const int Ready=0,Active=4,Return=8,Beat=12,Count=16,Stop=20,Last=24,Reason=32,Trial=36,Warning=40,Attempts=44,Bounds=48,PinVerified=52,PowerEvents=56,RecoveryVerified=60,Recover=64;
     public const int Events=128,Settings=1024;

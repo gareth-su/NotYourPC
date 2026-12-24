@@ -7,7 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using F=System.Windows.Forms;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     readonly TextBlock modeNote=new TextBlock(),caption=new TextBlock(),entryValue=new TextBlock(),returnValue=new TextBlock();
     readonly RotateTransform second=new RotateTransform(0,129,129);

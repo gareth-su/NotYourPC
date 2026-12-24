@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 using System.Reflection;
 using System.Threading.Tasks;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 // Keep the original endpoint, never touch the user's volume slider.
 [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
 interface IDevices {

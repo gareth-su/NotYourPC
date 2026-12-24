@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 // A failed synchronous restore transfers only native handles to the tray.
 internal sealed class RecoveryPending {
     readonly string guard;
@@ -95,7 +95,7 @@ internal static class Session {
         string home=Native.Current;
         if(!String.Equals(home,"Default",StringComparison.OrdinalIgnoreCase)||Native.Front!=home)
             throw new Exception(o.T("请在 Windows 默认桌面重试。","Use the default Windows desktop."));
-        string name="dontouchmypc_"+Guid.NewGuid().ToString("N");
+        string name=Wire.NewSessionName();
         IntPtr original=IntPtr.Zero,desk=IntPtr.Zero,child=IntPtr.Zero;
         bool active=false;
         var power=new PowerLease();

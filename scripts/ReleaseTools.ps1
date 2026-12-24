@@ -14,7 +14,7 @@ function Get-ReleaseInfo {
     $manifest = [xml](Get-Content -LiteralPath (Join-Path $Root 'app.manifest') -Raw -Encoding UTF8)
     if ($manifest.assembly.assemblyIdentity.version -cne $numeric) { throw 'Version mismatch in app.manifest' }
     $demo = Get-Content -LiteralPath (Join-Path $Root 'docs/demo.html') -Raw -Encoding UTF8
-    if (!$demo.Contains("<h1>dontouchmypc · $version</h1>")) { throw 'Version mismatch in docs/demo.html' }
+    if (!$demo.Contains("<h1>NotYourPC · $version</h1>")) { throw 'Version mismatch in docs/demo.html' }
     foreach ($readme in 'README.md','README.en.md') {
         $text = Get-Content -LiteralPath (Join-Path $Root $readme) -Raw -Encoding UTF8
         if (!$text.Contains("v$version · Windows 10 / 11 x64")) { throw "Version mismatch in $readme" }
@@ -27,7 +27,7 @@ function Get-ReleaseInfo {
     }
     [pscustomobject]@{
         Version=$version; Numeric=$numeric; Tag="v$version"; Prerelease=$pre
-        Portable="dontouchmypc-$version-win-x64.zip"; Source="dontouchmypc-$version-source.zip"
+        Portable="NotYourPC-$version-win-x64.zip"; Source="NotYourPC-$version-source.zip"
         Notes=$section[1].Trim()
     }
 }
@@ -36,7 +36,7 @@ function Assert-ReleaseBinary {
     param($Release, [string]$Path)
     $item = Get-Item -LiteralPath $Path
     $assembly = [Reflection.AssemblyName]::GetAssemblyName($item.FullName)
-    if ($assembly.Name -cne 'dontouchmypc' -or $assembly.Version.ToString() -cne $Release.Numeric -or
+    if ($assembly.Name -cne 'NotYourPC' -or $assembly.Version.ToString() -cne $Release.Numeric -or
         $item.VersionInfo.FileVersion -cne $Release.Numeric -or $item.VersionInfo.ProductVersion -cne $Release.Version) {
         throw "Binary version mismatch for $($Release.Tag)"
     }
@@ -50,7 +50,7 @@ $($Release.Notes)
 ## 下载 / Downloads
 
 - $($Release.Portable) — Windows x64 便携包，含使用手册。Portable app and guides.
-- dontouchmypc.exe — 单文件版。Standalone app.
+- NotYourPC.exe — 单文件版。Standalone app.
 - $($Release.Source) — 对应版本源码。Source for this version.
 - SHA256SUMS.txt — 以上三个文件的 SHA-256 校验值。Checksums for these three files.
 
@@ -63,7 +63,7 @@ Requires .NET Framework 4.8. These binaries are unsigned. Check the source and h
 
 function Get-ReleasePayloads {
     param($Release)
-    'dontouchmypc.exe'
+    'NotYourPC.exe'
     $Release.Portable
     $Release.Source
 }
@@ -81,7 +81,7 @@ function Assert-ReleaseBundle {
         $hash = (Get-FileHash -LiteralPath (Join-Path $Folder $file) -Algorithm SHA256).Hash.ToLowerInvariant()
         if ($hashes[$i] -cne "$hash  $file") { throw "Checksum mismatch for $file" }
     }
-    Assert-ReleaseBinary $Release (Join-Path $Folder 'dontouchmypc.exe')
+    Assert-ReleaseBinary $Release (Join-Path $Folder 'NotYourPC.exe')
     $notes = Get-Content -LiteralPath (Join-Path $Folder 'RELEASE.md') -Raw -Encoding UTF8
     if ($notes.TrimEnd() -cne (Get-ReleaseNotes $Release).TrimEnd()) { throw 'Release notes mismatch' }
 }
@@ -89,7 +89,7 @@ function Assert-ReleaseBundle {
 function Get-DraftArguments {
     param($Release,[string]$Folder,[string]$Repository)
     Assert-ReleaseBundle $Release $Folder
-    'release','create',$Release.Tag,'--repo',$Repository,'--draft','--verify-tag','--title',("dontouchmypc "+$Release.Tag)
+    'release','create',$Release.Tag,'--repo',$Repository,'--draft','--verify-tag','--title',("NotYourPC "+$Release.Tag)
     if ($Release.Prerelease) { '--prerelease' }
     '--notes-file',(Join-Path $Folder 'RELEASE.md')
     foreach ($file in (@(Get-ReleasePayloads $Release) + 'SHA256SUMS.txt')) { Join-Path $Folder $file }

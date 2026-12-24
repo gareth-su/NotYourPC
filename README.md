@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/brand/cover-dark.svg">
-  <img src="docs/brand/cover-light.svg" alt="dontouchmypc" width="100%">
+  <img src="docs/brand/cover-light.svg" alt="NotYourPC" width="100%">
 </picture>
 
 <p align="center">
@@ -12,7 +12,7 @@
   <a href="#快速开始">快速开始</a>　·　<a href="docs/GUIDE.md">使用手册</a>　·　<a href="SECURITY.md">隐私与安全</a>　·　<a href="README.en.md">English</a>
 </p>
 
-在宿舍或办公室，用自选快捷键遮住工作窗口，回来后接着用。适合编译、下载和 Codex 后台任务。dontouchmypc 可独立运行，无需管理员权限。
+在宿舍或办公室，用自选快捷键遮住工作窗口，回来后接着用。适合编译、下载和 Codex 后台任务。NotYourPC 可独立运行，无需管理员权限。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/dark-overview.png">
@@ -23,7 +23,7 @@
 
 需要 **.NET Framework 4.8**。当前为未签名预览版。如果你拿到的是源码，先[在本机生成便携包](docs/BUILD.md)。
 
-1. **打开程序**　如果旧版还在运行，先从托盘退出。将便携包解压到固定目录，打开 `dontouchmypc.exe`。
+1. **打开程序**　如果旧版还在运行，先从托盘退出。将便携包解压到固定目录，打开 `NotYourPC.exe`。
 2. **预览 15 秒**　在「离席保护 → 保护画面」点「全屏预览」。检查每块屏幕。按返回快捷键可以提前结束，不操作也会自动返回。
 3. **正式离席**　默认双击 <kbd>F10</kbd> 进入，再双击返回。可在「离席保护 → 进入与返回」更换快捷键。正式保护没有倒计时，确认画面已遮住再离开。免密时也可长按 <kbd>Esc</kbd> 5 秒返回。
 

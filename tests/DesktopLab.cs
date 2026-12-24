@@ -4,7 +4,7 @@ using System.Threading;
 using System.Runtime.InteropServices;
 using System.IO;
 using System.IO.MemoryMappedFiles;
-using dontouchmypc;
+using NotYourPC;
 
 // Explicit opt-in. No SwitchDesktop, SendInput or global input simulation.
 internal static class DesktopLab {
@@ -228,7 +228,7 @@ internal static class DesktopLab {
                         bool prompt=false;
                         win.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle,new Action(()=>{
                             foreach(System.Windows.Window dialog in win.OwnedWindows){
-                                prompt=dialog.Title=="dontouchmypc · PIN" && dialog.IsVisible && dialog.ActualHeight>150;
+                                prompt=dialog.Title=="NotYourPC · PIN" && dialog.IsVisible && dialog.ActualHeight>150;
                                 dialog.DialogResult=false;break;
                             }
                         }));
@@ -346,7 +346,7 @@ internal static class DesktopLab {
     }
     static void CoverCheck(int style,bool slow){
         var front=Native.Front;
-        string name="dontouchmypc_"+Guid.NewGuid().ToString("N");
+        string name="NotYourPC_"+Guid.NewGuid().ToString("N");
         var desk=Native.CreateDesktop(name,IntPtr.Zero,IntPtr.Zero,0,0x1ff,IntPtr.Zero);
         Assert(desk!=IntPtr.Zero && name!=front,"private desktop");
         Native.PI p=new Native.PI();
@@ -355,7 +355,7 @@ internal static class DesktopLab {
             try{
                 var o=new Options{ExitStyle=style,Count=false,Awake=false};
                 Wire.Send(m,o,true);
-                string exe=Path.GetFullPath("bin/dontouchmypc.exe");
+                string exe=Path.GetFullPath("bin/NotYourPC.exe");
                 var si=new Native.Startup{desktop=name};si.cb=Marshal.SizeOf(si);
                 Assert(Native.CreateProcess(exe,new System.Text.StringBuilder("\""+exe+"\" --cover "+name+" "+Process.GetCurrentProcess().Id),IntPtr.Zero,IntPtr.Zero,false,0,IntPtr.Zero,Path.GetDirectoryName(exe),ref si,out p),"production cover process");
                 Wait(()=>m.ReadInt32(Wire.Ready)!=0||Native.WaitForSingleObject(p.process,0)==0,13000,"startup completed");
@@ -402,7 +402,7 @@ internal static class DesktopLab {
         }
     }
 }
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class Tray {
     void VerifyCredentials(){
         var draft=current.Copy();

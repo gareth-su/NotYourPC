@@ -5,7 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Microsoft.Win32;
 using F=System.Windows.Forms;
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     StackPanel AttachPreview(){
         var card=(Border)group.Parent;
@@ -253,7 +253,7 @@ internal sealed partial class PanelView {
         if(o.Overlay&&!remove)throw new Exception(T("请先选择独立桌面。","Select isolated desktop first."));
         if(remove && o.Pin=="")return;
         var panel=new StackPanel{Margin=new Thickness(22)};
-        var dialog=new Window{Title="dontouchmypc · PIN",Owner=Window.GetWindow(Root),SizeToContent=SizeToContent.Height,Width=412,
+        var dialog=new Window{Title="NotYourPC · PIN",Owner=Window.GetWindow(Root),SizeToContent=SizeToContent.Height,Width=412,
             Background=Tone("Card"),Foreground=Tone("Ink"),FontFamily=(FontFamily)Root.Resources["BodyFont"],FontSize=14,
             WindowStartupLocation=WindowStartupLocation.CenterOwner,ResizeMode=ResizeMode.NoResize,Content=panel};
         dialog.Resources.MergedDictionaries.Add(Root.Resources);
@@ -277,7 +277,7 @@ internal sealed partial class PanelView {
                 string hash=PinGate.Create(pin.Password);
                 string code=PinGate.NewCode();
                 string backup=PinGate.Create(code,true);
-                if(MessageBox.Show(dialog,T("请将恢复码保存在电脑以外的位置，忘记密码时在返回界面输入。已经记下？","Store this recovery code off-device. Enter it instead of your PIN. Saved?")+"\n\n"+code,"dontouchmypc",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+                if(MessageBox.Show(dialog,T("请将恢复码保存在电脑以外的位置，忘记密码时在返回界面输入。已经记下？","Store this recovery code off-device. Enter it instead of your PIN. Saved?")+"\n\n"+code,"NotYourPC",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
                 o.Pin=hash;o.Recovery=backup;
             }
             dialog.DialogResult=true;Change();

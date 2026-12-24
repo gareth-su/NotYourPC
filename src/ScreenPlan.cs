@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using System.Runtime.InteropServices;
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class ScreenPlan {
     [StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]
     struct DisplayDevice {

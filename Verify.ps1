@@ -33,7 +33,7 @@ try{
     . .\scripts\ReleaseTools.ps1
     $archive=Join-Path 'bin' (Get-ReleaseInfo).Portable
     Expand-Archive -LiteralPath $archive -DestinationPath $out
-    if((Get-FileHash "$out\dontouchmypc.exe").Hash -ne (Get-FileHash bin\dontouchmypc.exe).Hash){throw 'Payload mismatch'}
+    if((Get-FileHash "$out\NotYourPC.exe").Hash -ne (Get-FileHash bin\NotYourPC.exe).Hash){throw 'Payload mismatch'}
     foreach($line in Get-Content bin\SHA256SUMS.txt){
         $parts = $line -split '  '
         if((Get-FileHash -LiteralPath (Join-Path 'bin' $parts[1])).Hash -ne $parts[0]){throw 'Checksum mismatch'}

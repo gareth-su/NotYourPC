@@ -3,7 +3,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     void ShortcutPages(){
         Tab(T("进入与返回","Entry & return"),"快捷键 同步 shortcuts sync");

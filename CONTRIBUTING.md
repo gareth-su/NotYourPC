@@ -1,4 +1,4 @@
-# 参与 dontouchmypc
+# 参与 NotYourPC
 
 [English](#contributing) · [路线图](docs/ROADMAP.md) · [构建与测试](docs/BUILD.md)
 

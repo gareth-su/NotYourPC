@@ -7,7 +7,7 @@ using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Shapes;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     // All symbols share a 24-unit drawing area and inherit the control's foreground.
     static readonly Dictionary<string,string> strokes=new Dictionary<string,string>{

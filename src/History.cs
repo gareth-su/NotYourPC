@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Globalization;
 using System.Collections.Generic;
-namespace dontouchmypc {
+namespace NotYourPC {
 internal static class History {
     static bool Expired(DateTime end,DateTime now,int days){return end.Date<now.Date.AddDays(1-days);}
     public static string[] Filter(IEnumerable<string> records,DateTime now,int days,out long today){

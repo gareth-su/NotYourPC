@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Automation;
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView {
     // Keep 0–2 compatible with existing settings. Theme resources are per window.
     static readonly string[] themeKeys={"Paper","Sidebar","Card","Ink","Sub","Line","Control","Edge","Accent","AccentInk","Tint","Hover","Press","Track","Ready","Warn","Danger","Focus","Second","Tick","Index"};

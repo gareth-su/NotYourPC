@@ -15,7 +15,7 @@ using D=System.Drawing;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 internal sealed partial class PanelView:IDisposable {
     public const int W=1024,H=732;
     public readonly Grid Root;
@@ -141,7 +141,7 @@ internal sealed partial class PanelView:IDisposable {
     static Button Btn(string text,Action action,string icon=null){
         var b=new Button{Content=text,Margin=new Thickness(0,5,8,5)};
         if(icon!=null)b.Tag=Symbol(icon,16,8);
-        b.Click+=delegate{try{action();}catch(Exception ex){MessageBox.Show(ex.Message,"dontouchmypc");}};return b;
+        b.Click+=delegate{try{action();}catch(Exception ex){MessageBox.Show(ex.Message,"NotYourPC");}};return b;
     }
     void Buttons(params Button[] items){
         var wrap=new WrapPanel();
@@ -323,7 +323,7 @@ internal sealed partial class PanelView:IDisposable {
         Tab(T("本地历史","History"));
         Group("");Line(recent);
         var clear=Btn(T("清空报告和诊断记录","Clear reports and diagnostics"),()=>{
-            if(MessageBox.Show(Window.GetWindow(Root),T("清空所有本地记录？","Clear local records?"),"dontouchmypc",
+            if(MessageBox.Show(Window.GetWindow(Root),T("清空所有本地记录？","Clear local records?"),"NotYourPC",
                 MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)==MessageBoxResult.Yes){
                 ClearReports();
             }

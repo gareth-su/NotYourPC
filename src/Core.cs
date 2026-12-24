@@ -13,7 +13,7 @@ using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Globalization;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 public class Options {
     public int Mode=0, Delay=10, StartKey=76, Modifiers=3, EndKey=121;
     // Older versions followed only the function key, never the return gesture.
@@ -67,10 +67,17 @@ public class Options {
     public string Slides="", Rules="", Recovery="";
     public int Idle, KeepMinutes, MonitorSeconds, BatteryFloor=15, Bright=85, Zoom=100, Theme, Palette, DateStyle, ExitStyle;
     public string Note="", Background="", OpenScreens="", ClockScreens="primary", Pin="";
+    // Keep the whole profile together, including presets, history and recovery backups.
+    internal static string ProfilePath(string root){
+        var current=Path.Combine(root,"NotYourPC");
+        var previous=Path.Combine(root,"dontouchmypc");
+        var dir=!Directory.Exists(current) && Directory.Exists(previous)?previous:current;
+        return Path.Combine(dir,"options.xml");
+    }
 #if TEST
     public static readonly string FileName=Path.GetFullPath("bin/testhome/options.xml");
 #else
-    public static readonly string FileName=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"dontouchmypc","options.xml");
+    public static readonly string FileName=ProfilePath(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData));
 #endif
     public void Validate(){
         if(Position<0||Position>2||Opacity<35||Opacity>100||SlideSeconds<10||SlideSeconds>600 ||

@@ -6,7 +6,7 @@ using System.Globalization;
 using System.IO.MemoryMappedFiles;
 using System.Windows.Forms;
 
-namespace dontouchmypc {
+namespace NotYourPC {
 // A held Esc that opened the prompt can continue to generate WM_KEYDOWN
 // messages after focus moved. Bit 30 distinguishes repeats from a fresh press.
 internal sealed class PinInput : TextBox {
@@ -60,7 +60,7 @@ internal sealed class Cover : Form {
     string name;
     IntPtr home;
     public static int Start(string id,int pid){
-        if(!id.StartsWith("dontouchmypc_") || id.Length!=45)return 2;
+        if(!Wire.ValidSessionName(id))return 2;
         using(var owner=Process.GetProcessById(pid))
         using(var map=MemoryMappedFile.OpenExisting(id))
         using(var data=map.CreateViewAccessor()){

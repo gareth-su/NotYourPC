@@ -10,7 +10,7 @@ New-Item -ItemType Directory -Force -Path bin | Out-Null
 [assembly: System.Reflection.AssemblyVersion("$($release.Numeric)")]
 [assembly: System.Reflection.AssemblyFileVersion("$($release.Numeric)")]
 [assembly: System.Reflection.AssemblyInformationalVersion("$($release.Version)")]
-namespace dontouchmypc { internal static class ReleaseInfo { internal const string Version="$($release.Version)"; } }
+namespace NotYourPC { internal static class ReleaseInfo { internal const string Version="$($release.Version)"; } }
 "@ | Set-Content -LiteralPath bin\ReleaseInfo.cs -Encoding ascii
 Add-Type -AssemblyName System.Drawing
 $bitmap=New-Object Drawing.Bitmap 64,64
@@ -32,11 +32,11 @@ $bw.Dispose();$buf.Dispose();$ink.Dispose();$g.Dispose();$bitmap.Dispose()
 $refs=@('/nologo','/optimize+','/platform:x64','/codepage:65001','/win32manifest:app.manifest','/win32icon:bin\moon.ico','/resource:src\Panel.xaml,Panel.xaml','/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Xaml.dll',"/r:$fx\WPF\WindowsBase.dll","/r:$fx\WPF\PresentationCore.dll","/r:$fx\WPF\PresentationFramework.dll",'/r:System.Runtime.WindowsRuntime.dll','/r:System.Runtime.dll','/r:System.Security.dll')
 $refs += '/resource:LICENSE,LICENSE','bin\ReleaseInfo.cs'
 $refs += @(Get-ChildItem -LiteralPath src -Filter '*.cs' | Sort-Object Name | ForEach-Object { $_.FullName })
-& "$fx\csc.exe" /target:winexe /out:bin\dontouchmypc.exe @refs
+& "$fx\csc.exe" /target:winexe /out:bin\NotYourPC.exe @refs
 if($LASTEXITCODE){throw "Build failed"}
-Assert-ReleaseBinary $release 'bin/dontouchmypc.exe'
+Assert-ReleaseBinary $release 'bin/NotYourPC.exe'
 Write-Output "PASS version $($release.Tag) (assembly, product, manifest, demo, READMEs, changelog)"
-$program=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path bin/dontouchmypc.exe).Path))
+$program=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path bin/NotYourPC.exe).Path))
 $stream=$program.GetManifestResourceStream('LICENSE')
 if(!$stream){throw 'Missing embedded LICENSE'}
 try{

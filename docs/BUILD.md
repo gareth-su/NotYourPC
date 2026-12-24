@@ -8,10 +8,10 @@
 pwsh -NoProfile -File .\Package.ps1
 ~~~
 
-脚本会编译、运行测试并打包。完成后在 `bin` 中找到 `dontouchmypc.exe`、以 `-win-x64.zip` 结尾的便携包和 `SHA256SUMS.txt`。在发布或转发前，用以下命令核对文件哈希。
+脚本会编译、运行测试并打包。完成后在 `bin` 中找到 `NotYourPC.exe`、以 `-win-x64.zip` 结尾的便携包和 `SHA256SUMS.txt`。在发布或转发前，用以下命令核对文件哈希。
 
 ~~~powershell
-Get-FileHash .\bin\dontouchmypc.exe, .\bin\*-win-x64.zip -Algorithm SHA256
+Get-FileHash .\bin\NotYourPC.exe, .\bin\*-win-x64.zip -Algorithm SHA256
 Get-Content .\bin\SHA256SUMS.txt
 ~~~
 
@@ -49,7 +49,7 @@ pwsh -NoProfile -File .\Package.ps1
 The script compiles, runs tests and creates the portable ZIP. Check the hashes of the EXE and the ZIP against `bin\SHA256SUMS.txt`.
 
 ~~~powershell
-Get-FileHash .\bin\dontouchmypc.exe, .\bin\*-win-x64.zip -Algorithm SHA256
+Get-FileHash .\bin\NotYourPC.exe, .\bin\*-win-x64.zip -Algorithm SHA256
 Get-Content .\bin\SHA256SUMS.txt
 ~~~
 

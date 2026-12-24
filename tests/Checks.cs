@@ -7,7 +7,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Xml.Serialization;
 using System.IO.MemoryMappedFiles;
-using dontouchmypc;
+using NotYourPC;
 using D=System.Drawing;
 class Checks {
     [System.Runtime.InteropServices.DllImport("user32.dll")]static extern uint GetDpiForSystem();
@@ -650,7 +650,7 @@ class Checks {
         o.Note="private_note";o.Capture=true;
         var safe=Preferences.PublicCopy(o);
         Check(safe.Pin==""&&safe.Recovery==""&&safe.Note==""&&!safe.Capture&&safe.Rules=="","export excludes private information");
-        Check(Preferences.Sanitized(o).StartsWith("dontouchmypc "+File.ReadAllText("VERSION").Trim()+"\n"),"diagnostics include full release version");
+        Check(Preferences.Sanitized(o).StartsWith("NotYourPC "+File.ReadAllText("VERSION").Trim()+"\n"),"diagnostics include full release version");
         Check(!Preferences.Sanitized(o).Contains("private_note") && !Preferences.Sanitized(o).Contains(o.Pin),"diagnostic allow list");
         Preferences.Store(o);
         try{
@@ -743,6 +743,23 @@ class Checks {
         Check(p.Released && !p.Confirmed,"unresponsive player cannot claim resume");
     }
     static void Run(){
+        var sessionName=Wire.NewSessionName();
+        Check(sessionName.StartsWith("NotYourPC_") && Wire.ValidSessionName(sessionName),"renamed session accepted");
+        Check(!Wire.ValidSessionName(sessionName+"0") && !Wire.ValidSessionName("NotYourPC_"+new string('x',32)) &&
+            !Wire.ValidSessionName("dontouchmypc_"+Guid.NewGuid().ToString("N")),"session format validation");
+        string profile=Path.GetFullPath("bin/profile-"+Guid.NewGuid().ToString("N"));
+        var first=Path.Combine(profile,"NotYourPC","options.xml");
+        Check(Options.ProfilePath(profile)==first,"fresh profile uses new name");
+        Directory.CreateDirectory(Path.Combine(profile,"dontouchmypc"));
+        Check(Options.ProfilePath(profile)==Path.Combine(profile,"dontouchmypc","options.xml"),"existing profile stays in place");
+        Directory.CreateDirectory(Path.Combine(profile,"NotYourPC"));
+        Check(Options.ProfilePath(profile)==first,"existing current profile wins");
+        const string previousRun="\"C:\\Apps\\dontouchmypc.exe\" --tray";
+        Check(StartupSetting.EntryName(null,null)=="NotYourPC" &&
+            StartupSetting.EntryName(null,"unrelated")=="NotYourPC" &&
+            StartupSetting.EntryName("current",previousRun)=="NotYourPC","new startup entry and existing priority");
+        Check(StartupSetting.EntryName(null,previousRun)=="dontouchmypc" &&
+            StartupSetting.EntryName(null,"\"C:\\Apps\\NotYourPC.exe\" --tray")=="dontouchmypc","startup reuses recognized legacy slot");
         try{
             Console.WriteLine("System DPI "+GetDpiForSystem()+" monitors "+System.Windows.Forms.Screen.AllScreens.Length+
                 " power "+System.Windows.Forms.SystemInformation.PowerStatus.PowerLineStatus);
@@ -797,7 +814,7 @@ class Checks {
                 System.Runtime.InteropServices.Marshal.Prelink(method);
         }
         Check(true,"native API bindings resolved without calling them");
-        using(var icon=System.Drawing.Icon.ExtractAssociatedIcon(Path.GetFullPath("bin/dontouchmypc.exe")))Check(icon!=null,"executable icon");
+        using(var icon=System.Drawing.Icon.ExtractAssociatedIcon(Path.GetFullPath("bin/NotYourPC.exe")))Check(icon!=null,"executable icon");
         var a=new Activity();
         Check(a.Light(o,10000)==1 && a.Light(o,10325)==.5 && a.Light(o,10650)==0,"fade curve");
         a.Seen(12000,now,true);a.Seen(13000,now,true);
@@ -827,7 +844,7 @@ class Checks {
             saved.EndKey=1;
             try{saved.Validate();throw new Exception("validation failed");}catch(InvalidDataException){Check(true,"invalid key rejected");}
         }finally{if(File.Exists(p))File.Delete(p);}
-        using(var map=MemoryMappedFile.CreateNew("dontouchmypc_Test_"+Guid.NewGuid().ToString("N"),512))
+        using(var map=MemoryMappedFile.CreateNew("NotYourPC_Test_"+Guid.NewGuid().ToString("N"),512))
         using(var m=map.CreateViewAccessor()){
             m.Write(76,true);m.Write(77,false);m.Write(78,true);m.Write(79,true);
             Check(m.ReadBoolean(76)&&!m.ReadBoolean(77)&&m.ReadBoolean(78)&&m.ReadBoolean(79),"shared flags");
