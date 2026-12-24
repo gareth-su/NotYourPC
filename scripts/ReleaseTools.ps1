@@ -44,7 +44,7 @@ function Assert-ReleaseBinary {
 
 function Get-ReleaseNotes {
     param($Release)
-    @"
+    $body = @"
 $($Release.Notes)
 
 ## 下载 / Downloads
@@ -57,6 +57,8 @@ $($Release.Notes)
 需要 .NET Framework 4.8。程序未签名。请先核对来源与校验值。
 Requires .NET Framework 4.8. These binaries are unsigned. Check the source and hashes before running.
 "@
+    # Git checkouts and extracted archives can use different line endings.
+    return $body.Replace("`r`n","`n")
 }
 
 function Get-ReleasePayloads {

@@ -35,6 +35,13 @@ $fixture = Join-Path $root ('bin/release-test-' + [Guid]::NewGuid().ToString('N'
 New-Item -ItemType Directory -Path "$fixture/docs" | Out-Null
 $inputs = @('VERSION','app.manifest','CHANGELOG.md','README.md','README.en.md','docs/demo.html')
 foreach ($file in $inputs) { Copy-Item -LiteralPath "$root/$file" -Destination "$fixture/$file" }
+$log = [IO.File]::ReadAllText("$fixture/CHANGELOG.md").Replace("`r`n","`n")
+foreach ($eol in "`n","`r`n") {
+    [IO.File]::WriteAllText("$fixture/CHANGELOG.md",$log.Replace("`n",$eol))
+    $info = Get-ReleaseInfo -Root $fixture
+    Assert-ReleaseBundle $info $Folder
+}
+Write-Host 'PASS identical release notes across LF and CRLF checkouts'
 foreach ($file in $inputs) {
     $expectedError = switch ($file) {
         'VERSION' { 'Invalid VERSION' }
